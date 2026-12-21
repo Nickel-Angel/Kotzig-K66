@@ -1,0 +1,141 @@
+Python regression runs
+test_quaternion (test_archived.ArchivedCertificates.test_quaternion) ... ok
+test_starters (test_archived.ArchivedCertificates.test_starters) ... ok
+test_support_counts (test_archived.ArchivedCertificates.test_support_counts) ... ok
+test_66 (test_rank.RankTests.test_66) ... ok
+test_all_small_paths (test_rank.RankTests.test_all_small_paths) ... ok
+test_rust_example (test_rank.RankTests.test_rust_example) ... ok
+test_article_k16_rigid (test_verify_k66.CandidateTests.test_article_k16_rigid) ... ok
+test_article_k16_two_factor_orbits (test_verify_k66.CandidateTests.test_article_k16_two_factor_orbits) ... ok
+test_cli_status (test_verify_k66.CandidateTests.test_cli_status) ... ok
+test_malformed (test_verify_k66.CandidateTests.test_malformed) ... ok
+test_patterned_k66 (test_verify_k66.CandidateTests.test_patterned_k66) ... ok
+test_aut_by_all_vertex_permutations (test_verify_k66.InvariantTests.test_aut_by_all_vertex_permutations) ... ok
+test_least_rotation (test_verify_k66.InvariantTests.test_least_rotation) ... ok
+test_no_hamilton_pair (test_verify_k66.InvariantTests.test_no_hamilton_pair) ... ok
+test_train_canonical_form_against_brute_force (test_verify_k66.InvariantTests.test_train_canonical_form_against_brute_force) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 3.575s
+
+OK
+test_bad_input (test_make_certificate.GeneratorTest.test_bad_input) ... ok
+test_imperfect_requires_opt_in (test_make_certificate.GeneratorTest.test_imperfect_requires_opt_in) ... ok
+test_k66_frozen_certificate (test_make_certificate.GeneratorTest.test_k66_frozen_certificate) ... ok
+test_known_families (test_make_certificate.GeneratorTest.test_known_families) ... ok
+test_both_compatible_families (test_make_partial.PrefixTests.test_both_compatible_families) ... ok
+test_frozen_prefix (test_make_partial.PrefixTests.test_frozen_prefix) ... ok
+test_partition_checks_unselected_rows (test_make_partial.PrefixTests.test_partition_checks_unselected_rows) ... ok
+test_size_and_selection (test_make_partial.PrefixTests.test_size_and_selection) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.072s
+
+OK
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.501s
+
+OK
+rustc --edition=2021 --test -O search/k34.rs
+
+running 2 tests
+test tests::full_rows ... ok
+test tests::symmetry ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+rustc --edition=2021 --test -O search/k34_join.rs
+
+running 3 tests
+test tests::full_rows ... ok
+test tests::group ... ok
+test tests::k66_witness ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+rustc --edition=2021 --test -O search/temper.rs
+
+running 3 tests
+test tests::components_and_legality ... ok
+test tests::full_cover ... ok
+test tests::resume ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.59s
+
+rustc --edition=2021 --test -O search/dual.rs
+
+running 3 tests
+test engine::extra::compare_all ... ok
+test engine::extra::rank_catches_closed ... ok
+test engine::tests::quotient_order_and_bounds ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.34s
+
+rustc --edition=2021 --test -O search/terrace.rs
+
+running 12 tests
+test engine::even::tests::all_orders ... ok
+test engine::even::tests::compare_k66_fast_path ... ok
+test engine::even::tests::pike_k56 ... ok
+test engine::even::tests::replay_checkpoint ... ok
+test engine::even::tests::walecki8 ... ok
+test engine::extra::affine_pfaffian_vs_cycles ... ok
+test engine::extra::compare_full_elimination ... ok
+test engine::extra::matching_counterexample ... ok
+test engine::extra::replay ... ok
+test engine::extra::twist_full_comparison ... ok
+test engine::tests::check_k66 ... ok
+test engine::tests::symbolic_vs_brute ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.48s
+
+rustc --edition=2021 --test -O search/two_path.rs
+
+running 2 tests
+test tests::scores_and_fixed_rows ... ok
+test tests::small_exhaustive ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.54s
+
+rustc --edition=2021 --test -O search/bilayer.rs
+
+running 2 tests
+test tests::maps ... ok
+test tests::relative ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+rustc --edition=2021 --test -O search/free_multi.rs
+
+running 3 tests
+test tests::moves ... ok
+test tests::replay ... ok
+test tests::seeds ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.49s
+
+rustc --edition=2021 --test -O search/free_pairs.rs
+
+running 2 tests
+test tests::direct_pairs ... ok
+test tests::nonempty_edges ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.49s
+
+rustc --edition=2021 --test -O search/quat_twist.rs
+
+running 3 tests
+test tests::actions ... ok
+test tests::all_q16 ... ok
+test tests::q32_and_q64_replay ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.55s
+
+rustc --edition=2021 --test -O search/voltage.rs
+
+running 1 test
+test tests::catalogue_replay ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

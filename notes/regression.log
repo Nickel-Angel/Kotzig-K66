@@ -1,0 +1,112 @@
+
+running 6 tests
+test tests::rotations ... ok
+test tests::translation_supports ... ok
+test tests::witness_supports ... ok
+test tests::all_supports ... ok
+test tests::path_filter_preserves_all_perfect_leaves ... ok
+test tests::light_and_reflection ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.94s
+
+
+running 2 tests
+test tests::frozen_witness ... ok
+test tests::template_counts_and_symmetry ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.74s
+
+
+running 5 tests
+test tests::walecki8 ... ok
+test tests::pike_k56 ... ok
+test tests::all_orders ... ok
+test tests::replay_checkpoint ... ok
+test tests::compare_k66_fast_path ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.30s
+
+
+running 1 test
+test tests::valid_trades ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+
+running 1 test
+test tests::quotient_order_and_bounds ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+
+
+running 1 test
+test tests::shifts ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+
+running 7 tests
+test even::tests::walecki8 ... ok
+test even::tests::pike_k56 ... ok
+test even::tests::replay_checkpoint ... ok
+test even::tests::all_orders ... ok
+test tests::symbolic_vs_brute ... ok
+test even::tests::compare_k66_fast_path ... ok
+test tests::check_k66 ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.67s
+
+
+running 5 tests
+test tests::group_laws ... ok
+test tests::all_small_paths ... ok
+test tests::edge_and_pair_checks ... ok
+test tests::q32_solver ... ok
+test tests::q64_symbolic_and_direct ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.83s
+
+
+running 1 test
+test tests::crosscheck ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.59s
+
+
+running 2 tests
+test tests::burnside ... ok
+test tests::residual_invariants ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.86s
+
+
+running 1 test
+test tests::compare_with_direct ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+test tests::compare_python ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.66s
+
+{"quotient": {"nodes": 2997, "words": 311, "representatives": 59}, "full": {"nodes": 166088, "full": 2430, "self_ok": 378}, "local": {"nodes": 3891, "full": {"0": 1, "4": 4, "5": 1, "8": 6, "9": 8, "10": 6}, "self_ok": {"0": 1, "4": 4, "8": 4, "9": 2, "10": 3}}, "connectivity": 1920}
+...............
+----------------------------------------------------------------------
+Ran 15 tests in 10.713s
+
+OK
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.115s
+
+OK
+1797802741 15 5 7 1345625204560765069 1 4221 2525 8 7 6 1
+{"order":16,"perfect":true,"factor_count":15,"edge_count":120,"pair_count":105,"hamiltonian_pairs":105,"failed_pair_count":0,"cycle_types":[{"cycles":[16],"count":105}],"bad_shifts":[],"good_shifts":7,"shift_cycle_types":[[16],[16],[16],[16],[16],[16],[16]]}
+{"compressed": 13, "restored": 21, "pool": 291, "triples": 3, "quads": 0}

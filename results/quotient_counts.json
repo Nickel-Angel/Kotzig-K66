@@ -1,0 +1,86 @@
+{
+  "quotients": [
+    {
+      "index": 5,
+      "subgroup": 13,
+      "sizes": [
+        12,
+        13,
+        13,
+        13,
+        13
+      ],
+      "targets": [
+        6,
+        13,
+        13
+      ],
+      "cell_size_histogram": {
+        "169": 6,
+        "156": 4,
+        "78": 4,
+        "66": 1
+      },
+      "raw_projection_count": 1189524000,
+      "half_edges": 13,
+      "endpoint_mask_bound": 601557853127198688,
+      "half_row_bound": 246278864694166156419903,
+      "after_solving_last_layer_bound": 499800,
+      "degree_feasible_tables": 54386,
+      "max_masks_per_table": 2897197526954016,
+      "sum_mask_bounds": 23528339808461122818
+    },
+    {
+      "index": 13,
+      "subgroup": 5,
+      "sizes": [
+        4,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "targets": [
+        2,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "cell_size_histogram": {
+        "25": 66,
+        "20": 12,
+        "10": 12,
+        "6": 1
+      },
+      "raw_projection_count": 5109086110206937407238144,
+      "half_edges": 15,
+      "endpoint_mask_bound": 1620288010530347424,
+      "half_row_bound": 977480813971145474830595007,
+      "after_solving_last_layer_bound": 825644167777462412288
+    }
+  ],
+  "conflict_graph": {
+    "rows": 2016,
+    "edges": 185504,
+    "degree_histogram": {
+      "185": 64,
+      "184": 1952
+    }
+  },
+  "starter_upper_bound": 112275575285571389562324404930670903477890625,
+  "disjoint_matchings": 4392758221200390094295436524409188860641148928,
+  "hamiltonian_matchings": 1130138339199322632554990773529330319360000000,
+  "conditional_p": 0.25727305767593434,
+  "independent_heuristic": 1.3571187773184307e-19
+}

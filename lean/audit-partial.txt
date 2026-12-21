@@ -1,0 +1,58 @@
+2026-12-21T09:39:11.456569+08:00
+
+lean --version
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Exit code 0 in 0.16 s
+
+lake build PartialRegression
+ℹ [2/8] Replayed PerfectOneFactorizationK66
+info: PerfectOneFactorizationK66.lean:235:0: 'Kotzig.Certificate.partition_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PerfectOneFactorizationK66.lean:236:0: 'Kotzig.Certificate.certify' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PerfectOneFactorizationK66.lean:237:0: 'Kotzig.Certificate.certifyK66' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [4/8] Replayed Partial
+info: Partial.lean:86:0: 'Kotzig.Certificate.certify_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Partial.lean:87:0: 'Kotzig.CompatiblePrefix.restrict' does not depend on any axioms
+info: Partial.lean:88:0: 'Kotzig.CompatiblePrefix.exists_partial' does not depend on any axioms
+info: Partial.lean:89:0: 'Kotzig.CompatiblePrefix.full' does not depend on any axioms
+ℹ [6/8] Replayed PartialRegression
+info: PartialRegression.lean:46:0: 'Partial10x3.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PartialRegression.lean:47:0: 'Partial10x3.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (8 jobs).
+Exit code 0 in 0.26 s
+
+python -B -m unittest -v test_make_partial
+test_both_compatible_families (test_make_partial.PrefixTests.test_both_compatible_families) ... ok
+test_frozen_prefix (test_make_partial.PrefixTests.test_frozen_prefix) ... ok
+test_partition_checks_unselected_rows (test_make_partial.PrefixTests.test_partition_checks_unselected_rows) ... ok
+test_size_and_selection (test_make_partial.PrefixTests.test_size_and_selection) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.032s
+
+OK
+Exit code 0 in 0.39 s
+
+python -B make_partial.py --indices 0-31,64 ../results/round2/two_both.json ../runs/Partial33A.lean
+K66, k=33, 528 compatible pairs computed. Run Lean on ..\runs\Partial33A.lean for proof.
+Exit code 0 in 0.24 s
+
+lake env lean -j1 ../runs/Partial33A.lean
+'Partial66x33.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Partial66x33.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit code 0 in 11.51 s
+
+python -B make_partial.py --indices 32-64 ../results/round2/two_both.json ../runs/Partial33B.lean
+K66, k=33, 528 compatible pairs computed. Run Lean on ..\runs\Partial33B.lean for proof.
+Exit code 0 in 0.24 s
+
+lake env lean -j1 ../runs/Partial33B.lean
+'Partial66x33.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Partial66x33.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit code 0 in 11.25 s
+SHA256 Partial.lean c95d7148e9a484384fa2e4b3e04389951c73002ad57255b322f610d7a5d98c97
+SHA256 PartialRegression.lean d1f2674dd36f96384dfb4b31267240c89e7d4343bb66f917cb49852aac25d9b7
+SHA256 make_partial.py 37efa6a6a739b2ece5bc3ab4089c64fd76ac0265435384fdad1b0f92133d792f
+SHA256 ../runs/Partial33A.lean d5a162d458899852c5e0ad3900b495d20ec036c837b9caa1cb682d3a1ffbe616
+SHA256 ../runs/Partial33B.lean f9f6b5911002feab4e8e33d5355261feff75ae2329606cb76c6bc32a39030b55
+SHA256 ../results/round2/two_both.json 3f693819659747994794514aebaf4441640fc9cec303fbc64ccb5bf061f795d3
+Source check passed

@@ -1,0 +1,105 @@
+Fresh directory, .lake absent
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
+lake build
+ℹ [2/32] Built PerfectOneFactorizationK66 (2.3s)
+info: PerfectOneFactorizationK66.lean:235:0: 'Kotzig.Certificate.partition_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PerfectOneFactorizationK66.lean:236:0: 'Kotzig.Certificate.certify' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PerfectOneFactorizationK66.lean:237:0: 'Kotzig.Certificate.certifyK66' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [4/32] Built Cyclic (22s)
+info: Cyclic.lean:53:0: 'Kotzig.Cyclic.agrees_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6/32] Built Assessment (22s)
+info: Assessment.lean:90:0: 'Kotzig.Certificate.score_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8/32] Built Solution66 (22s)
+info: Solution66.lean:2358:0: 'Solution66.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution66.lean:2359:0: 'Solution66.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10/32] Built Regression (2.0s)
+info: Regression.lean:53:0: 'Candidate6.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Regression.lean:54:0: 'Candidate6.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Regression.lean:68:0: 'Candidate6.fromStarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Regression.lean:169:0: 'Candidate10.imperfect' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Regression.lean:170:0: 'Candidate10.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Regression.lean:189:0: 'Candidate10.fromStarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [13/32] Built Multiplier (4.7s)
+info: Multiplier.lean:209:0: 'Kotzig.Multiplier.trivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Multiplier.lean:210:0: 'Kotzig.Multiplier.starter_multiplier' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [15/32] Built DirectDevelopment (6.4s)
+info: DirectDevelopment.lean:109:0: 'Kotzig.Direct.agrees_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DirectDevelopment.lean:110:0: 'Kotzig.Direct.inverse_valid' does not depend on any axioms
+info: DirectDevelopment.lean:111:0: 'Kotzig.Direct.translate_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [17/32] Built NoEleven (3.0s)
+info: NoEleven.lean:335:0: 'Kotzig.NoEleven.ten_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NoEleven.lean:336:0: 'Kotzig.NoEleven.colour_period' depends on axioms: [propext]
+info: NoEleven.lean:337:0: 'Kotzig.NoEleven.mates_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NoEleven.lean:338:0: 'Kotzig.NoEleven.six_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NoEleven.lean:339:0: 'Kotzig.NoEleven.trivial_on_vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NoEleven.lean:340:0: 'Kotzig.NoEleven.no_order_eleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NoEleven.lean:341:0: 'Kotzig.NoEleven.cancel_eleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NoEleven.lean:342:0: 'Kotzig.NoEleven.no_multiple_eleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [20/32] Built Restricted (4.1s)
+info: Restricted.lean:74:0: 'Kotzig.Multiplier.starter_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [22/32] Built Solution66Compact (20s)
+info: Solution66Compact.lean:94:0: 'Solution66Compact.agreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution66Compact.lean:99:0: 'Solution66Compact.existence' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution66Compact.lean:100:0: 'Solution66Compact.fromBases' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [25/32] Built DirectLaws (20s)
+info: DirectLaws.lean:36:0: 'Kotzig.Direct.group_laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [28/32] Built NearK66 (37s)
+info: NearK66.lean:2427:0: 'Candidate66.imperfect' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NearK66.lean:2428:0: 'Candidate66.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NearK66.lean:2503:0: 'Candidate66.fromStarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [30/32] Built Orbit16 (1.0s)
+info: Orbit16.lean:24:0: 'Candidate66.restricted_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (32 jobs).
+lake build Partial39 Direct2016Compact Direct1952 Temper28 Temper36 PoleSwap18 PartialRegression Translation28 Quaternion18
+ℹ [2/40] Replayed PerfectOneFactorizationK66
+info: PerfectOneFactorizationK66.lean:235:0: 'Kotzig.Certificate.partition_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PerfectOneFactorizationK66.lean:236:0: 'Kotzig.Certificate.certify' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PerfectOneFactorizationK66.lean:237:0: 'Kotzig.Certificate.certifyK66' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [4/40] Replayed Cyclic
+info: Cyclic.lean:53:0: 'Kotzig.Cyclic.agrees_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6/40] Replayed DirectDevelopment
+info: DirectDevelopment.lean:109:0: 'Kotzig.Direct.agrees_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DirectDevelopment.lean:110:0: 'Kotzig.Direct.inverse_valid' does not depend on any axioms
+info: DirectDevelopment.lean:111:0: 'Kotzig.Direct.translate_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8/40] Replayed Assessment
+info: Assessment.lean:90:0: 'Kotzig.Certificate.score_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10/40] Built Partial (3.6s)
+info: Partial.lean:86:0: 'Kotzig.Certificate.certify_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Partial.lean:87:0: 'Kotzig.CompatiblePrefix.restrict' does not depend on any axioms
+info: Partial.lean:88:0: 'Kotzig.CompatiblePrefix.exists_partial' does not depend on any axioms
+info: Partial.lean:89:0: 'Kotzig.CompatiblePrefix.full' does not depend on any axioms
+ℹ [12/40] Built PoleSwap18 (4.5s)
+info: PoleSwap18.lean:222:0: 'PoleSwap18.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PoleSwap18.lean:223:0: 'PoleSwap18.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [15/40] Built Quaternion18 (4.5s)
+info: Quaternion18.lean:222:0: 'Candidate18.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Quaternion18.lean:223:0: 'Candidate18.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18/40] Built PartialRegression (3.9s)
+info: PartialRegression.lean:46:0: 'Partial10x3.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PartialRegression.lean:47:0: 'Partial10x3.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [21/40] Built Temper28 (8.3s)
+info: Temper28.lean:478:0: 'Temper28.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Temper28.lean:479:0: 'Temper28.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Temper28.lean:515:0: 'Temper28.fromStarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [24/40] Built Temper36 (12s)
+info: Temper36.lean:754:0: 'Temper36.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Temper36.lean:755:0: 'Temper36.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Temper36.lean:799:0: 'Temper36.fromStarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [27/40] Built Partial39 (17s)
+info: Partial39.lean:968:0: 'Partial66x39.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Partial39.lean:969:0: 'Partial66x39.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [30/40] Built Direct2016 (36s)
+info: Direct2016.lean:2426:0: 'Direct2016.imperfect' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Direct2016.lean:2427:0: 'Direct2016.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [32/40] Built Direct1952 (36s)
+info: Direct1952.lean:2426:0: 'Direct1952.imperfect' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Direct1952.lean:2427:0: 'Direct1952.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [35/40] Built Translation28 (43s)
+info: Translation28.lean:2427:0: 'Translation28.imperfect' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Translation28.lean:2428:0: 'Translation28.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Translation28.lean:2503:0: 'Translation28.fromStarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [38/40] Built Direct2016Compact (8.9s)
+info: Direct2016Compact.lean:94:0: 'Direct2016Compact.agreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Direct2016Compact.lean:99:0: 'Direct2016Compact.fromBases' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (40 jobs).

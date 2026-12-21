@@ -1,0 +1,25 @@
+1797817622 Q32xC2 pair=0 prefix=1 example_score=1312
+1797817622 Q32xC2 pair=0 prefix=3 example_score=1376
+1797817622 Q32xC2 pair=0 prefix=4 example_score=1440
+1797817622 Q32xC2 pair=0 prefix=6 example_score=1568
+1797817622 Q32xC2 pair=0 prefix=7 example_score=1568
+1797817622 Q32xC2 pair=0 prefix=9 example_score=1760
+1797817622 Q32xC2 pair=0 prefix=11 example_score=1760
+1797817625 Q32xC2 pair=8 prefix=12 example_score=1888
+1797817633 Q32xC2 pair=27 prefix=14 example_score=1952
+1797817642 Q32xC2 jobs=50/3916 cases=104857600 prefix=14 stop=false
+1797817662 Q32xC2 jobs=99/3916 cases=207618048 prefix=14 stop=false
+1797817682 Q32xC2 jobs=149/3916 cases=312475648 prefix=14 stop=false
+1797817688 Q32xC2 pair=165 prefix=15 example_score=2016
+1797817702 Q32xC2 jobs=198/3916 cases=415236096 prefix=15 stop=false
+1797817722 Q32xC2 jobs=245/3916 cases=513802240 prefix=15 stop=false
+1797817742 Q32xC2 jobs=294/3916 cases=616562688 prefix=15 stop=false
+1797817762 Q32xC2 jobs=327/3916 cases=685768704 prefix=15 stop=false
+1797817782 Q32xC2 jobs=373/3916 cases=782237696 prefix=15 stop=false
+1797817802 Q32xC2 jobs=417/3916 cases=874512384 prefix=15 stop=false
+1797817822 Q32xC2 jobs=464/3916 cases=973078528 prefix=15 stop=false
+1797817842 Q32xC2 jobs=510/3916 cases=1069547520 prefix=15 stop=false
+1797817862 Q32xC2 jobs=563/3916 cases=1180696576 prefix=15 stop=false
+1797817882 Q32xC2 jobs=611/3916 cases=1281359872 prefix=15 stop=false
+1797817902 Q32xC2 jobs=661/3916 cases=1386217472 prefix=15 stop=false
+1797817902 Q32xC2 pair=661 prefix=16 example_score=2080

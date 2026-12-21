@@ -1,0 +1,6 @@
+Two base rows and two K34 quotient rows reproduce the same 65 factors.
+PASS 65 perfect matchings, 2145 distinct edges, 2080 single 66-cycles.
+Aut certificate {"profiles_at_finite_point": 31, "profiles_at_pole": 3, "unique_neighbours_of_0": {"32": [34, 2, 9, 0, 0], "48": [33, 4, 8, 0, 0], "64": [35, 10, 2, 1, 0]}, "automorphisms": 64}
+Train fingerprint c3afb17a82767af28d0de6cfd7d04bb12943d42779077089ee3ec615dd8fba94
+PASS all 2080 saved tours checked edge by edge.
+Lean data checked independently over F17 {"matrix_group_order": 32, "bases": 2, "factors": 65, "edges": 2145, "mate_entries": 4290, "tours": 2080, "rank_entries": 137280, "extra_involution": true}

@@ -1,0 +1,12 @@
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+lake env lean -j1 PoleSwap18.lean
+'PoleSwap18.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoleSwap18.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+lake env lean -j1 Temper28.lean
+'Temper28.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Temper28.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Temper28.fromStarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+lake env lean -j1 Temper36.lean
+'Temper36.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Temper36.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Temper36.fromStarter' depends on axioms: [propext, Classical.choice, Quot.sound]

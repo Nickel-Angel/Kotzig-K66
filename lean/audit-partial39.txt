@@ -1,0 +1,2 @@
+'Partial66x39.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Partial66x39.result' depends on axioms: [propext, Classical.choice, Quot.sound]

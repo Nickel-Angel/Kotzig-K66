@@ -1,0 +1,156 @@
+{
+  "time": "2026-12-21T09:59:48+08:00",
+  "jobs": {
+    "pt0": {
+      "steps": 143379456,
+      "scored": 161181685,
+      "blocked": 11689,
+      "covers": 26398566,
+      "accepted": [
+        160,
+        37577,
+        366759,
+        1442963,
+        1915185,
+        3413195,
+        5298175,
+        7750681
+      ],
+      "exchanges": [
+        212594,
+        451276,
+        579351,
+        696957,
+        782674,
+        810536,
+        794397
+      ],
+      "proposed": [
+        13745550,
+        14262721,
+        14336437,
+        14362190,
+        9983613,
+        9991219,
+        9991431,
+        9998220
+      ],
+      "best": 1560,
+      "good_shifts": 24,
+      "timestamp": "2026-12-21T09:53:03+08:00"
+    },
+    "pt96": {
+      "steps": 751823872,
+      "scored": 138328931,
+      "blocked": 31495808,
+      "covers": 65049978,
+      "accepted": [
+        0,
+        6,
+        6,
+        17,
+        10817,
+        3952851,
+        10071783,
+        20678124
+      ],
+      "exchanges": [
+        5873623,
+        5873622,
+        5873221,
+        5815254,
+        117192,
+        3288378,
+        3250376
+      ],
+      "proposed": [
+        1141114,
+        1137698,
+        1141689,
+        1144720,
+        1443448,
+        31108728,
+        31430147,
+        31470553
+      ],
+      "best": 1560,
+      "good_shifts": 24,
+      "timestamp": "2026-12-21T09:52:03+08:00"
+    },
+    "free_main": {
+      "attempts": 230899200,
+      "legal": 29820180,
+      "eligible": 29744918,
+      "accepted": 8028980,
+      "best": 1391,
+      "all5": 1118,
+      "overall": 1950,
+      "best_E": 73,
+      "timestamp": "2026-12-21T09:52:50+08:00"
+    },
+    "guide": {
+      "paths": 200901,
+      "reps": 281473634,
+      "checks": 610933351,
+      "covered": 6583123968,
+      "twins": 29779,
+      "pf": 0,
+      "half": 220,
+      "rank_total": 2315,
+      "lifted": 170902,
+      "reconnections": 111607,
+      "fresh": 89294,
+      "best": 1504,
+      "timestamp": "2026-12-21T09:52:18+08:00"
+    },
+    "twist": {
+      "paths": 168131,
+      "reps": 236304639,
+      "checks": 514786111,
+      "covered": 5509316608,
+      "twins": 24655,
+      "pf": 33,
+      "half": 163,
+      "rank_total": 1998,
+      "lifted": 143280,
+      "reconnections": 93336,
+      "fresh": 74795,
+      "best": 1504,
+      "timestamp": "2026-12-21T09:52:31+08:00"
+    },
+    "twofast": {
+      "attempts": 393018,
+      "paths": 354293,
+      "tested": 3804848128,
+      "internal": 4,
+      "best": 1536,
+      "both": 1536,
+      "timestamp": "2026-12-21T09:52:52+08:00"
+    },
+    "qt12": {
+      "paths": 5835,
+      "reps": 319381837,
+      "checks": 787915394,
+      "covered": 48947527680,
+      "forced": 39,
+      "contradictions": 1299,
+      "best": 1376,
+      "probes": 186720,
+      "timestamp": "2026-12-21T09:52:45+08:00"
+    }
+  },
+  "schedule": {
+    "start": "2026-12-21T09:10:45.208738+08:00",
+    "end": "2026-12-21T15:10:45.208738+08:00",
+    "gather": "2026-12-21T14:55:45.208738+08:00",
+    "stop_unix": 1797836625
+  },
+  "found": "2026-12-21T09:51:42+08:00",
+  "kernel_confirmation": "2026-12-21T09:52:52.9246774+08:00",
+  "early_stop": true,
+  "stop_reason": "Full P1F independently verified and kernel-checked",
+  "solution_record": 1386745734,
+  "group": "Q32xC2",
+  "solution_sha256": "34355f8a880fff7f788e167afba1a9f3b57b925fe10e60c811867de31c7172e5",
+  "snapshot_note": "Snapshot of final persisted counters. Workers stopped after the kernel check. Timings and counters are not CPU-seconds."
+}

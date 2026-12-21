@@ -1,0 +1,38 @@
+2026-12-21T09:55:11.566222+08:00
+
+lean --version
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Exit code 0 in 0.11 seconds
+
+lake env lean -j1 DirectDevelopment.lean
+'Kotzig.Direct.agrees_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kotzig.Direct.inverse_valid' does not depend on any axioms
+'Kotzig.Direct.translate_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit code 0 in 4.11 seconds
+
+lake env lean -j1 DirectLaws.lean
+'Kotzig.Direct.group_laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit code 0 in 20.51 seconds
+
+lake env lean -j1 Direct2016Compact.lean
+'Direct2016Compact.agreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Direct2016Compact.fromBases' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit code 0 in 11.33 seconds
+
+python -B audit_solution.py
+{"matrix_group_order": 32, "bases": 2, "factors": 65, "edges": 2145, "mate_entries": 4290, "tours": 2080, "rank_entries": 137280, "extra_involution": true}
+Exit code 0 in 0.30 seconds
+
+python -B make_direct.py --module Solution66 ../results/k66_solution.compact.json ../runs/CompactReconstructed.lean
+K66, 2080/2080 from two base rows. Run Lean on ..\runs\CompactReconstructed.lean for proof.
+Exit code 0 in 0.21 seconds
+Reconstructed compact source equals published file byte for byte.
+SHA256 DirectDevelopment.lean 6949048dc16caca805cff2ad923af350b7608c3341b49f9bf1824308efcadf7a
+SHA256 DirectLaws.lean 275b3fe1518768334e852abd8f71057d5eb315c732926cdf5341ec19454cdccc
+SHA256 Direct2016Compact.lean 354fac2eeef68ab773c402269dfaaf5bc2ab653cb23cf0d61f10e8a607f2872a
+SHA256 make_direct.py aa94c026449a73da8e880cde0c3ba9b2271a0d1847723ced9d9292dc1b911c1d
+SHA256 audit_solution.py 16941dce06267af254c6a5f55afaffe41bc0fb99f3868f0d948c4bff20dc724e
+SHA256 Solution66.lean 7eb74b28f5a261b438fa07a082893173000c3157e7ad36410df310e05ca0d032
+SHA256 Solution66Compact.lean 1f64306a1142428747e2ed1c76a0614cf225b2b992fc0b2cce10b524a4ee569f
+SHA256 ../results/k66_solution.compact.json 97a22e138d5d8926314202302aea85797862c231d4bd3079549ee5c98909852d
+SHA256 ../results/k66_solution.json 34355f8a880fff7f788e167afba1a9f3b57b925fe10e60c811867de31c7172e5

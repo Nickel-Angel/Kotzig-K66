@@ -1,0 +1,91 @@
+name = "kotzig"
+version = "0.1.0"
+defaultTargets = ["Solution66Compact", "DirectLaws", "NoEleven", "Regression", "Orbit16"]
+
+[[lean_lib]]
+name = "PerfectOneFactorizationK66"
+
+[[lean_lib]]
+name = "Assessment"
+
+[[lean_lib]]
+name = "Cyclic"
+
+[[lean_lib]]
+name = "Multiplier"
+
+[[lean_lib]]
+name = "Restricted"
+
+[[lean_lib]]
+name = "NearK66"
+moreLeanArgs = ["-j1"]
+
+[[lean_lib]]
+name = "Orbit16"
+
+[[lean_lib]]
+name = "Regression"
+
+[[lean_lib]]
+name = "NoEleven"
+
+[[lean_lib]]
+name = "Partial"
+
+[[lean_lib]]
+name = "PartialRegression"
+moreLeanArgs = ["-j1"]
+
+[[lean_lib]]
+name = "DirectDevelopment"
+moreLeanArgs = ["-j1"]
+
+[[lean_lib]]
+name = "Solution66"
+moreLeanArgs = ["-j1"]
+
+[[lean_lib]]
+name = "Solution66Compact"
+moreLeanArgs = ["-j1"]
+
+[[lean_lib]]
+name = "DirectLaws"
+moreLeanArgs = ["-j1"]
+
+[[lean_lib]]
+name = "Direct1952"
+moreLeanArgs = ["-j1"]
+
+[[lean_lib]]
+name = "Direct2016"
+moreLeanArgs = ["-j1"]
+
+[[lean_lib]]
+name = "Direct2016Compact"
+moreLeanArgs = ["-j1"]
+
+[[lean_lib]]
+name = "Partial39"
+moreLeanArgs = ["-j1"]
+
+[[lean_lib]]
+name = "PoleSwap18"
+moreLeanArgs = ["-j1"]
+
+[[lean_lib]]
+name = "Temper28"
+moreLeanArgs = ["-j1"]
+
+[[lean_lib]]
+name = "Temper36"
+moreLeanArgs = ["-j1"]
+
+[[lean_lib]]
+name = "Translation28"
+moreLeanArgs = ["-j1"]
+
+[[lean_lib]]
+name = "Quaternion18"
+moreLeanArgs = ["-j1"]
+

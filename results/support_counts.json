@@ -1,0 +1,262 @@
+{
+  "pattern": {
+    "1": {
+      "eligible": 0,
+      "representatives": 0
+    },
+    "2": {
+      "eligible": 0,
+      "representatives": 0
+    },
+    "3": {
+      "eligible": 0,
+      "representatives": 0
+    },
+    "4": {
+      "eligible": 0,
+      "representatives": 0
+    },
+    "5": {
+      "eligible": 0,
+      "representatives": 0
+    },
+    "6": {
+      "eligible": 0,
+      "representatives": 0
+    },
+    "7": {
+      "eligible": 21728,
+      "representatives": 906
+    },
+    "8": {
+      "eligible": 304437,
+      "representatives": 12692
+    },
+    "9": {
+      "eligible": 2050698,
+      "representatives": 85451
+    },
+    "10": {
+      "eligible": 8922376,
+      "representatives": 371834
+    },
+    "11": {
+      "eligible": 28292926,
+      "representatives": 1178954
+    },
+    "12": {
+      "eligible": 69767298,
+      "representatives": 2907299
+    },
+    "13": {
+      "eligible": 139182158,
+      "representatives": 5799671
+    },
+    "14": {
+      "eligible": 230539035,
+      "representatives": 9606797
+    },
+    "15": {
+      "eligible": 322731144,
+      "representatives": 13448187
+    },
+    "16": {
+      "eligible": 386572819,
+      "representatives": 16109102
+    },
+    "17": {
+      "eligible": 399584642,
+      "representatives": 16651083
+    },
+    "18": {
+      "eligible": 358427520,
+      "representatives": 14936820
+    },
+    "19": {
+      "eligible": 279905072,
+      "representatives": 11664564
+    },
+    "20": {
+      "eligible": 190523651,
+      "representatives": 7940522
+    },
+    "21": {
+      "eligible": 112953876,
+      "representatives": 4707735
+    },
+    "22": {
+      "eligible": 58174082,
+      "representatives": 2425167
+    },
+    "23": {
+      "eligible": 25906924,
+      "representatives": 1080131
+    },
+    "24": {
+      "eligible": 9906801,
+      "representatives": 413303
+    },
+    "25": {
+      "eligible": 3221224,
+      "representatives": 134455
+    },
+    "26": {
+      "eligible": 878624,
+      "representatives": 36768
+    },
+    "27": {
+      "eligible": 197310,
+      "representatives": 8274
+    },
+    "28": {
+      "eligible": 35525,
+      "representatives": 1512
+    },
+    "29": {
+      "eligible": 4930,
+      "representatives": 215
+    },
+    "30": {
+      "eligible": 495,
+      "representatives": 25
+    },
+    "31": {
+      "eligible": 32,
+      "representatives": 3
+    },
+    "32": {
+      "eligible": 1,
+      "representatives": 1
+    }
+  },
+  "repair": {
+    "1": {
+      "eligible": 2,
+      "representatives": 2
+    },
+    "2": {
+      "eligible": 61,
+      "representatives": 21
+    },
+    "3": {
+      "eligible": 900,
+      "representatives": 300
+    },
+    "4": {
+      "eligible": 8555,
+      "representatives": 2865
+    },
+    "5": {
+      "eligible": 58870,
+      "representatives": 19630
+    },
+    "6": {
+      "eligible": 312417,
+      "representatives": 104139
+    },
+    "7": {
+      "eligible": 1330056,
+      "representatives": 443412
+    },
+    "8": {
+      "eligible": 4665375,
+      "representatives": 1555155
+    },
+    "9": {
+      "eligible": 13741650,
+      "representatives": 4580550
+    },
+    "10": {
+      "eligible": 34467225,
+      "representatives": 11489235
+    },
+    "11": {
+      "eligible": 74397180,
+      "representatives": 24799140
+    },
+    "12": {
+      "eligible": 139299615,
+      "representatives": 46433205
+    },
+    "13": {
+      "eligible": 227613750,
+      "representatives": 75871530
+    },
+    "14": {
+      "eligible": 326012925,
+      "representatives": 108671115
+    },
+    "15": {
+      "eligible": 410605200,
+      "representatives": 136868400
+    },
+    "16": {
+      "eligible": 455657715,
+      "representatives": 151886241
+    },
+    "17": {
+      "eligible": 445962870,
+      "representatives": 148654458
+    },
+    "18": {
+      "eligible": 384942375,
+      "representatives": 128314125
+    },
+    "19": {
+      "eligible": 292746300,
+      "representatives": 97582380
+    },
+    "20": {
+      "eligible": 195747825,
+      "representatives": 65249415
+    },
+    "21": {
+      "eligible": 114717330,
+      "representatives": 38239110
+    },
+    "22": {
+      "eligible": 58659315,
+      "representatives": 19553265
+    },
+    "23": {
+      "eligible": 26013000,
+      "representatives": 8671080
+    },
+    "24": {
+      "eligible": 9924525,
+      "representatives": 3308175
+    },
+    "25": {
+      "eligible": 3223350,
+      "representatives": 1074510
+    },
+    "26": {
+      "eligible": 878787,
+      "representatives": 292959
+    },
+    "27": {
+      "eligible": 197316,
+      "representatives": 65772
+    },
+    "28": {
+      "eligible": 35525,
+      "representatives": 11855
+    },
+    "29": {
+      "eligible": 4930,
+      "representatives": 1650
+    },
+    "30": {
+      "eligible": 495,
+      "representatives": 165
+    },
+    "31": {
+      "eligible": 32,
+      "representatives": 12
+    },
+    "32": {
+      "eligible": 1,
+      "representatives": 1
+    }
+  }
+}

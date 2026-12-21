@@ -1,0 +1,2 @@
+'Direct2016.imperfect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Direct2016.result' depends on axioms: [propext, Classical.choice, Quot.sound]

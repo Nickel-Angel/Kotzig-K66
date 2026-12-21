@@ -1,0 +1,8 @@
+focus=false k=5 draws=50000 alternate_supports=2767 alternatives=2866 change_first=1759
+focus=false k=6 draws=50000 alternate_supports=5726 alternatives=6269 change_first=3415
+focus=false k=7 draws=50000 alternate_supports=10744 alternatives=12996 change_first=6661
+focus=false k=8 draws=50000 alternate_supports=18536 alternatives=26636 change_first=13933
+focus=true k=5 draws=50000 alternate_supports=2220 alternatives=2259 change_first=1146
+focus=true k=6 draws=50000 alternate_supports=4769 alternatives=5084 change_first=2172
+focus=true k=7 draws=50000 alternate_supports=9473 alternatives=11066 change_first=4576
+focus=true k=8 draws=50000 alternate_supports=17162 alternatives=23777 change_first=10579

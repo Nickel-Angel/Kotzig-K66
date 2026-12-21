@@ -1,0 +1,15 @@
+# Formal and empirical records are versionable. The build products are local.
+__pycache__/
+*.pyc
+*.exe
+*.pdb
+*.tmp
+/runs/
+*.zip
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz

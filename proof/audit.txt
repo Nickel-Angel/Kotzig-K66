@@ -1,0 +1,14 @@
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'Kotzig.Certificate.partition_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kotzig.Certificate.certify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kotzig.Certificate.certifyK66' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kotzig.Direct.agrees_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kotzig.Direct.inverse_valid' does not depend on any axioms
+'Kotzig.Direct.translate_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kotzig.Direct.group_laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solution66.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solution66.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solution66Compact.agreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solution66Compact.existence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solution66Compact.fromBases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'perfect_one_factorization_K66' depends on axioms: [propext, Classical.choice, Quot.sound]

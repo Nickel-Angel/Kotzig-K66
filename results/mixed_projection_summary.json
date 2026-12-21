@@ -1,0 +1,336 @@
+{
+  "census": {
+    "digest": "9cd8f6b74da896bfb7639a7102cb05f636d0a8c61ea9f8acbf0e42e3d158ceba",
+    "roots": 668,
+    "next": 668,
+    "counts": [
+      0,
+      0,
+      0,
+      0,
+      1431,
+      9954,
+      23472,
+      35893,
+      76733,
+      140071,
+      218813,
+      256392,
+      212290,
+      89550
+    ],
+    "nodes": 49478726,
+    "complete": true
+  },
+  "screen": {
+    "screened": 6156,
+    "active": 5014,
+    "triples": 2835,
+    "quads": 1,
+    "three_shapes": 11912,
+    "four_shapes": 1
+  },
+  "constant": {
+    "seed": "translation28",
+    "radius": 4,
+    "common_projection": true,
+    "digest": "9cd8f6b74da896bfb7639a7102cb05f636d0a8c61ea9f8acbf0e42e3d158ceba",
+    "templates": 6156,
+    "processed": 6156,
+    "active": 5014,
+    "nodes": 1289142738,
+    "full": 25915566,
+    "self_ok": 1346498,
+    "prefixes": [
+      5014,
+      1346498,
+      702005,
+      881,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "complete": true
+  },
+  "intervals": {
+    "10": {
+      "complete": true,
+      "words": 200298,
+      "tested": 200298,
+      "by_type": {
+        "2": {
+          "compressed": 0,
+          "words": 0,
+          "tested": 0,
+          "prefixes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "3": {
+          "compressed": 0,
+          "words": 0,
+          "tested": 0,
+          "prefixes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "4": {
+          "compressed": 1431,
+          "words": 0,
+          "tested": 0,
+          "prefixes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "5": {
+          "compressed": 9954,
+          "words": 0,
+          "tested": 0,
+          "prefixes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "6": {
+          "compressed": 23472,
+          "words": 338,
+          "tested": 338,
+          "prefixes": [
+            338,
+            89259,
+            37771,
+            34,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "7": {
+          "compressed": 35893,
+          "words": 2512,
+          "tested": 2512,
+          "prefixes": [
+            2512,
+            566575,
+            202851,
+            174,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "8": {
+          "compressed": 76733,
+          "words": 17786,
+          "tested": 17786,
+          "prefixes": [
+            17786,
+            3671518,
+            1273953,
+            781,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "9": {
+          "compressed": 140071,
+          "words": 54789,
+          "tested": 54789,
+          "prefixes": [
+            54789,
+            10967255,
+            3794998,
+            2113,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "10": {
+          "compressed": 218813,
+          "words": 124873,
+          "tested": 124873,
+          "prefixes": [
+            124873,
+            23635648,
+            8054806,
+            4551,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "projection_sha256": "2975363da2ed420a774e57b78dab2bebe3875a94344061e857d6629241b65cce",
+      "join_sha256": "ed6e65477785a2a3df4e5c07bfd94b47dce215afcbe0c1ba3205c0bbc5bdee24"
+    },
+    "11to13": {
+      "complete": true,
+      "words": 441893,
+      "tested": 441893,
+      "by_type": {
+        "11": {
+          "compressed": 256392,
+          "words": 194545,
+          "tested": 194545,
+          "prefixes": [
+            194545,
+            33448097,
+            11257155,
+            6328,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "12": {
+          "compressed": 212290,
+          "words": 165423,
+          "tested": 165423,
+          "prefixes": [
+            165423,
+            27942949,
+            9292789,
+            5330,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "13": {
+          "compressed": 89550,
+          "words": 81925,
+          "tested": 81925,
+          "prefixes": [
+            81925,
+            12534799,
+            3841173,
+            1649,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "projection_sha256": "0fdd028e827384911b81395797ccc164ca1665347a5190cb841603a3a9e5d143",
+      "join_sha256": "9764e71de02b662ce8f0a15bbe06ca873a7967b183b57e66f7d1693fed91899b"
+    }
+  },
+  "reference_checked": 6156,
+  "all_complete": true
+}

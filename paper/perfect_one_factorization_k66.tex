@@ -1,0 +1,560 @@
+\documentclass[11pt,a4paper]{amsart}
+
+\usepackage[margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\calF}{\mathcal{F}}
+
+\title[A Perfect One-Factorization of $K_{66}$]{A Perfect One-Factorization of $K_{66}$}
+
+\author{Nickel}
+\email{Nickel.Windy@outlook.com}
+
+\date{December 21, 2026}
+
+\subjclass[2020]{Primary 05C70; Secondary 05C45, 05B30, 68V20}
+\keywords{Perfect one-factorization, Kotzig's conjecture, $K_{66}$, generalized quaternion group, even starter, formal verification, Lean 4}
+
+\begin{document}
+
+\begin{abstract}
+Kotzig's conjecture asserts that every complete graph $K_{2n}$ with $n \ge 2$ admits a perfect one-factorization (P1F), that is, a partition of its edges into $2n-1$ perfect matchings such that the union of any two distinct matchings forms a single Hamilton cycle. We settle the order-$66$ case by exhibiting an explicit P1F of $K_{66}$ whose full automorphism group is isomorphic to $Q_{32} \times C_2$, where $Q_{32}$ is the generalized quaternion group of order $32$.
+
+The construction arises from a classification of order-$64$ automorphism subgroups of a P1F of $K_{66}$ into five families, combined with a double-quotient lifting method for the direct-product cases $K \times C_2$. Contracting two central involutions reduces each half of the decomposition to a fixed-pole $K$-even-starter P1F of $K_{34}$; the edge-partition constraints collapse the lifting choices to one bit per non-identity undirected difference class of $K/\langle z\rangle$ ($12$ bits for $K = Q_{32}$), and leave only $16$ cross-orbit shifts to check. We give both the compact double-quotient specification and the explicit two-base-matching development on two copies of $Q_{32}$ plus two fixed poles, together with a complete proof that $\Aut(\calF) \cong Q_{32} \times C_2$ and the Dinitz--Wallis train invariants.
+
+We also establish two companion structural obstructions for $K_{66}$: no P1F of $K_{66}$ admits an automorphism of order divisible by $11$, and any normalized cyclic starter on $\Z_{65}\cup\{\infty\}$ inducing a P1F has trivial unit multiplier stabilizer; moreover, if such a starter is invariant under multiplication by $16$, then at most $1950/2080$ factor pairs form Hamilton cycles, and this bound is sharp. The existence theorem, the explicit agreement with the two-base $Q_{32}$-development, the order-$11$ obstruction, the cyclic multiplier obstruction, and the sharp $1950/2080$ bound are all formally verified in Lean~4.36.0 using only the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+A \emph{one-factorization} of a complete graph $K_{2n}$ ($n \ge 2$) is a partition $\calF = \{F_0, F_1, \dots, F_{2n-2}\}$ of its edge set into $2n-1$ edge-disjoint perfect matchings (one-factors). It is called \emph{perfect} (a \emph{P1F}) if the union $F_i \cup F_j$ of any two distinct one-factors is a single spanning cycle (Hamilton cycle) of length $2n$. In 1963, Anton Kotzig conjectured that every complete graph $K_{2n}$ with $n \ge 2$ admits a P1F~\cite{Kotzig1964}.
+
+Two classical infinite families are known: the family $GK_{2n}$ whenever $2n-1$ is prime, and the family $GA_{2n}$ whenever $n$ is prime. For small composite orders outside these families, constructions have relied on algebraic reductions---principally starters, even starters, and multiplier-invariant starters---combined with computation. Notable sporadic milestones include $K_{36}$ (Seah and Stinson~\cite{SeahStinson1988}; independently Kobayashi et al.~\cite{Kobayashi1989}), $K_{40}$ (Seah and Stinson~\cite{SeahStinson1989}), $K_{50}$ (Ihrig, Seah, and Stinson~\cite{IhrigSeahStinson1987}), $K_{52}$ (Wolfe~\cite{Wolfe2009}), $K_{56}$ (Pike~\cite{Pike2019}), and most recently $K_{92}$ (Maciosowski~\cite{Maciosowski2026}). Asymptotically, Cheng and Sgueglia~\cite{ChengSgueglia2026} recently proved that every complete graph of even order $N$ admits a one-factorization in which $(1-o(1))N$ one-factors are pairwise Hamiltonian, but this leaves a small set of exceptional pairs and does not settle specific orders. Prior to the present work, the smallest unresolved orders listed in~\cite{Maciosowski2026} (see also the Lean verification report~\cite{Uyar2026}) were $64, 66, 70, 76, 78, 88, 96$, and $100$.
+
+The main result of this paper settles the order-$66$ instance of Kotzig's conjecture.
+
+\begin{theorem}[Main Theorem]\label{thm:main}
+The complete graph $K_{66}$ admits a perfect one-factorization $\calF$ whose full automorphism group is isomorphic to $Q_{32} \times C_2$, where
+\[
+  Q_{32} = \langle a, b \mid a^{16} = 1,\; b^2 = a^8,\; bab^{-1} = a^{-1} \rangle
+\]
+is the generalized quaternion group of order $32$.
+\end{theorem}
+
+The construction is completely explicit: it is generated by two base matchings $P$ and $R$ under simultaneous left multiplication by $Q_{32}$ on two copies of $Q_{32}$ (fixing two poles $A, B$), together with a single fixed central matching $M$. Equivalently, it lifts from two fixed-pole $Q_{32}$-even-starter P1Fs of $K_{34}$ and a set of five crossing difference labels.
+
+In addition to Theorem~\ref{thm:main}, we record two structural obstructions that clarify why several natural symmetry assumptions fail for $K_{66}$ and guided our search toward $Q_{32} \times C_2$.
+
+\begin{theorem}[Order-$11$ Obstruction]\label{thm:no11}
+No perfect one-factorization of $K_{66}$ admits an automorphism whose order is divisible by $11$. Equivalently, $11 \nmid |\Aut(\calF)|$ for every P1F $\calF$ of $K_{66}$.
+\end{theorem}
+
+\begin{theorem}[Cyclic Starter Multiplier Obstruction]\label{thm:multiplier}
+Let $S$ be a normalized starter in $\Z_{65}$ inducing a one-factorization $F_i = (S + i) \cup \{\{i, \infty\}\}$ of $K_{66}$ on $\Z_{65} \cup \{\infty\}$, with $F_0$ containing $\{0,\infty\}$.
+\begin{enumerate}
+  \item If $\{F_i\}$ is a P1F, then the only unit $u \in \Z_{65}^\times$ satisfying $uS = S$ is $u = 1$.
+  \item If $16S = S$ (multiplication by the order-$3$ unit $16 \bmod 65$), then at most $1950$ of the $\binom{65}{2} = 2080$ pairs $\{F_i, F_j\}$ form a Hamilton cycle. Moreover, this bound is attained by an explicit starter with $130$ failed pairs, each splitting into a $6$-cycle and a $60$-cycle.
+\end{enumerate}
+\end{theorem}
+
+Our main result concerns existence for $K_{66}$ only. We make no claim regarding general even orders, uniqueness of $\calF$ up to isomorphism, or the existence of P1Fs for the other remaining small orders. Every core theorem---Theorem~\ref{thm:main} (both directly from the explicit certificate and via its compact two-base $Q_{32}$-development), Theorem~\ref{thm:no11}, and Theorem~\ref{thm:multiplier}---has been formally verified in Lean~4.36.0 importing only \texttt{Std}, with no \texttt{sorry}, no \texttt{native\_decide}, and no custom axioms.
+
+\subsection*{Organization}
+Section~\ref{sec:obstructions} proves Theorems~\ref{thm:no11} and~\ref{thm:multiplier}. Section~\ref{sec:double-quotient} classifies all order-$64$ automorphism subgroups of a P1F of $K_{66}$ and develops the double-quotient lifting reduction for direct-product groups $K \times C_2$. Section~\ref{sec:construction} presents the explicit P1F of $K_{66}$ in both double-quotient and direct two-base form. Section~\ref{sec:aut-train} proves that $\Aut(\calF) \cong Q_{32} \times C_2$ via a compact edge-profile certificate and records the Dinitz--Wallis train invariants. Section~\ref{sec:verification} summarizes the computational discovery and details the Lean~4 formal verification and independent cross-checks.
+
+\section{Automorphism Obstructions for \texorpdfstring{$K_{66}$}{K66}}\label{sec:obstructions}
+
+Let $\calF = \{F_0, \dots, F_{64}\}$ be a P1F of $K_{66}$ on vertex set $V$ ($|V|=66$). For each $x \in V$ and colour $i \in \{0,\dots,64\}$, denote by $f_i(x)$ the unique neighbour of $x$ in $F_i$, and for distinct $x,y \in V$, denote by $c(x,y)$ the unique colour $i$ with $\{x,y\} \in F_i$. An \emph{automorphism} of $\calF$ is a bijection $g : V \to V$ that permutes the one-factors; since every edge has a unique colour, $g$ induces a unique permutation $\hat{g}$ on $\{0,\dots,64\}$ such that $g(f_i(x)) = f_{\hat{g}(i)}(g(x))$.
+
+We recall a standard elementary lemma (cf.~\cite{Ihrig1986}).
+
+\begin{lemma}[Fixed-Point Rigidity]\label{lem:fixed-points}
+If a non-identity automorphism $g \in \Aut(\calF)$ fixes two distinct colours $i, j$ and fixes a vertex $x$, then $g$ is the identity on $V$. In particular, any non-identity automorphism fixing at least two colours is fixed-point-free, and any non-identity automorphism of a P1F fixes at most two vertices (if $g$ fixes three distinct vertices $x,y,z$, then it fixes the three colours $c(x,y), c(x,z), c(y,z)$ and is therefore the identity).
+\end{lemma}
+
+\begin{proof}
+Suppose $\hat{g}(i)=i$, $\hat{g}(j)=j$, and $g(x)=x$. For any vertex $u$ with $g(u)=u$, its unique neighbour $f_i(u)$ in $F_i$ satisfies $g(f_i(u)) = f_{\hat{g}(i)}(g(u)) = f_i(u)$, and likewise $g(f_j(u)) = f_j(u)$. Since $F_i \cup F_j$ is connected (a Hamilton cycle), induction along a path from $x$ shows that $g(v)=v$ for every $v \in V$.
+\end{proof}
+
+\subsection{Non-existence of automorphisms of order \texorpdfstring{$11$}{11}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:no11}]
+First assume $g \in \Aut(\calF)$ satisfies $g^{11} = \mathrm{id}$ and $g \ne \mathrm{id}$. For any colour $i$, choose an edge $\{u,v\} \in F_i$. Iterating $11$ times gives $\{g^{11}(u), g^{11}(v)\} = \{u,v\} \in F_{\hat{g}^{11}(i)}$, so uniqueness of edge colours yields $\hat{g}^{11}(i) = i$. Thus every orbit of $g$ on $V$ and every orbit of $\hat{g}$ on $\{0,\dots,64\}$ has size $1$ or $11$ (if $g^k(x) = x$ with $1 \le k \le 10$, choosing $b$ with $kb \equiv 1 \pmod{11}$ gives $g(x) = g^{kb}(x) = x$).
+
+Let $r$ be the number of colours fixed by $\hat{g}$. Since the remaining $65 - r$ colours decompose into orbits of size $11$, we have $r \equiv 65 \equiv 10 \pmod{11}$, and hence $r \ge 10$.
+
+On the other hand, since $g \ne \mathrm{id}$, pick a vertex $x \in V$ with $g(x) \ne x$, so the orbit $O_x = \{g^k(x) : 0 \le k < 11\}$ has size $11$. For each fixed colour $i$, let $y_i = f_i(x)$ and let $O_{y_i}$ be the $g$-orbit of $y_i$. If $g(y_i) = y_i$, then $x = f_i(y_i)$ would satisfy $g(x) = f_i(g(y_i)) = x$, a contradiction. Thus $|O_{y_i}| = 11$, and because $\hat{g}(i) = i$, the matching $F_i$ maps $O_x$ bijectively onto $O_{y_i}$ and vice versa (in particular, $F_i$ restricts to a perfect matching on $O_x \cup O_{y_i}$).
+
+Suppose two distinct fixed colours $i, j$ satisfy $O_{y_i} \cap O_{y_j} \ne \emptyset$. Then $O_{y_i} = O_{y_j}$, so both $F_i$ and $F_j$ map $O_x \cup O_{y_i}$ into itself. Therefore the union $F_i \cup F_j$ has a connected component contained in $O_x \cup O_{y_i}$, which has size at most $|O_x| + |O_{y_i}| \le 22 < 66$, contradicting that $F_i \cup F_j$ is a Hamilton cycle.
+
+Consequently, the $r$ orbits $O_{y_i}$ (as $i$ ranges over the fixed colours) are pairwise disjoint subsets of $V$ of size $11$ each, forcing $11r \le 66$ and hence $r \le 6$. This contradicts $r \ge 10$.
+
+Finally, if $g \in \Aut(\calF)$ has order $11k$ for some $k \ge 1$, then $g^k$ is a non-identity automorphism satisfying $(g^k)^{11} = \mathrm{id}$, which is impossible by the argument above.
+\end{proof}
+
+\begin{remark}
+In particular, Theorem~\ref{thm:no11} rules out bicyclic constructions based on $C_{33}$ as well as any semiregular $C_{11}$-action on $66$ vertices. (A slightly sharper bound holds in the proof: $O_{y_i}$ is also disjoint from $O_x$, since a fixed colour cannot match an odd $11$-orbit internally, giving $r \le 5$; the bound $r \le 6$ already contradicts $r \ge 10$ and avoids an extra case split in the Lean formalization \texttt{NoEleven.lean}.)
+\end{remark}
+
+\subsection{Cyclic starter multiplier obstructions}
+
+Recall that a group of order $65 = 5 \cdot 13$ is necessarily cyclic, since by Sylow's theorems $n_{13} \mid 5$, $n_{13} \equiv 1 \pmod{13}$ and $n_5 \mid 13$, $n_5 \equiv 1 \pmod 5$ force $n_{13} = n_5 = 1$, hence $G \cong C_5 \times C_{13} \cong \Z_{65}$. The unit group is $\Z_{65}^\times \cong \Z_4 \times \Z_{12}$.
+
+A \emph{normalized starter} in $\Z_{65}$ is a partition $S$ of $\Z_{65}\setminus\{0\}$ into $32$ unordered pairs such that the undirected differences $\pm(x-y) \bmod 65$ cover $\Z_{65}\setminus\{0\}$ exactly once. Setting $F_i = (S + i) \cup \{\{i, \infty\}\}$ for $i \in \Z_{65}$ produces a one-factorization of $K_{66}$ on $\Z_{65} \cup \{\infty\}$, and $F_i \cup F_j$ has the same cycle structure as $F_0 \cup F_{j-i}$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:multiplier}]
+(1) Let $u \in \Z_{65}^\times \setminus \{1\}$ satisfy $uS = S$. Multiplication by $u$ (fixing $\infty$) preserves $F_0$ and sends $F_i$ to $F_{ui}$. Suppose $u$ fixes some nonzero element $d \in \Z_{65}$, i.e., $ud \equiv d \pmod{65}$. Then $u$ fixes the vertex $\infty$ and both colours $0$ and $d$, yet $u \cdot 1 \ne 1$, contradicting Lemma~\ref{lem:fixed-points}. Hence both projections $u \bmod 5 \in \Z_5^\times$ and $u \bmod 13 \in \Z_{13}^\times$ must be nontrivial whenever $u \ne 1$.
+
+It follows that the multiplicative subgroup $U = \langle u \rangle$ injects into both $\Z_5^\times \cong C_4$ and $\Z_{13}^\times \cong C_{12}$, so $|U|$ divides $\gcd(4,12) = 4$. Therefore some power $v \in U$ (namely $u$ or $u^2$) has order $2$. Because its projections modulo $5$ and modulo $13$ are both nontrivial elements of order $2$, we must have $v \equiv -1 \pmod 5$ and $v \equiv -1 \pmod{13}$, hence $v \equiv -1 \pmod{65}$.
+
+Since $vS = S$, for every $\{x,y\} \in S$ we also have $\{-x,-y\} \in S$. Both pairs share the same undirected difference $\pm(x-y)$; by uniqueness of differences in a starter, $\{-x,-y\} = \{x,y\}$. Since $x \ne -x$ for all $x \in \Z_{65}\setminus\{0\}$, this forces $y = -x$ for every pair in $S$, so $S = \{\{x,-x\} : 1 \le x \le 32\}$ is the patterned starter. However, for the patterned starter, $F_0 \cup F_5$ preserves the subset $5\Z_{65} \cup \{\infty\}$ of size $14 < 66$: indeed, $\infty$ matches $0$ in $F_0$ and $5$ in $F_5$, and for any $x \in 5\Z_{65}\setminus\{0\}$, its mate $-x$ in $F_0$ and its mate $10 - x$ in $F_5$ both lie in $5\Z_{65}$. Thus $F_0 \cup F_5$ is disconnected, a contradiction.
+
+(2) Now assume $16S = S$. Note that $16^3 = 4096 \equiv 1 \pmod{65}$, $16 \equiv 1 \pmod 5$, and $16 \equiv 3 \pmod{13}$. Hence multiplication by $16$ fixes precisely the subgroup $A = 13\Z_{65} = \{0, 13, 26, 39, 52\}$ and fixes $\infty$. Because $16S = S$, the unique mate in $F_0$ of any fixed vertex must also be fixed; thus $F_0$ maps $A \cup \{\infty\}$ into itself. By translation, for every $i \in \Z_{65}$, the factor $F_i$ preserves the $6$-element set $B_i = (i + 13\Z_{65}) \cup \{\infty\}$.
+
+Whenever $i \equiv j \pmod{13}$ with $i \ne j$, we have $B_i = B_j$, so $F_i \cup F_j$ is disconnected (it cannot cross out of the $6$-vertex set $B_i$). Partitioning $\{0,\dots,64\}$ into the $13$ residue classes modulo $13$, each of size $5$, yields $13 \binom{5}{2} = 130$ forced failed pairs. Therefore at most $2080 - 130 = 1950$ pairs form Hamilton cycles.
+
+To prove sharpness, take the orbit union under $U = \{1, 16, 61\} \subset \Z_{65}^\times$ of the ten base pairs
+\begin{align*}
+  &(1,24),\; (2,21),\; (3,10),\; (4,6),\; (5,35),\\
+  &(7,43),\; (8,58),\; (9,62),\; (19,20),\; (22,56),
+\end{align*}
+and adjoin the two fixed pairs $(13,52)$ and $(26,39)$. This yields a $32$-pair starter $S_{1950}$ invariant under multiplication by $16$. Direct verification (and the Lean theorem \allowbreak\texttt{Candidate66.\allowbreak restricted\_\allowbreak optimum}) confirms that all $30$ shifts $d \notin \{13, 26\}$ produce single $66$-cycles, giving $30 \cdot 65 = 1950$ Hamiltonian pairs, while each of the $130$ pairs with $i \equiv j \pmod{13}$ splits into a $6$-cycle and a $60$-cycle.
+\end{proof}
+
+\begin{remark}
+The failure graph of the $1950/2080$ witness consists of $13$ disjoint copies of $K_5$, so any P1F on the same vertex labelling shares at most $13$ factors with it. (By contrast, Maciosowski's construction for $K_{92}$~\cite{Maciosowski2026} uses order-$3$ multipliers in $\Z_{91}^\times$ that have no nonzero fixed points because $91 = 7 \cdot 13$ with $7 \equiv 13 \equiv 1 \pmod 3$, whereas $65 = 5 \cdot 13$ forces every order-$3$ multiplier to act trivially modulo $5$.)
+\end{remark}
+
+\section{Order-\texorpdfstring{$64$}{64} Automorphism Subgroups and Double-Quotient Lifting}\label{sec:double-quotient}
+
+Since $K_{66}$ admits no order-$11$ automorphism (Theorem~\ref{thm:no11}) and normalized cyclic starters on $\Z_{65}$ admit no nontrivial multipliers (Theorem~\ref{thm:multiplier}), it is natural to examine subgroups of order $64 = 2^6$ fixing a pair of poles. By a theorem of Ihrig~\cite{Ihrig1989}, $|\Aut(\calF)| < 66$ for any P1F of $K_{66}$, so any subgroup of order $64$ is in fact the full automorphism group. However, the classification below uses only the subgroup assumption.
+
+\subsection{Classification of order-\texorpdfstring{$64$}{64} automorphism subgroups}
+
+\begin{theorem}\label{thm:class64}
+Let $\calF$ be a P1F of $K_{66}$ and let $G \le \Aut(\calF)$ be a subgroup of order $64$. Then $G$ preserves a pair of vertices $\{A, B\}$ (the \emph{poles}) and acts regularly on the remaining $64$ vertices. Moreover, $G$ is isomorphic to one of the following five groups:
+\begin{enumerate}
+  \item $C_{64}$ or $Q_{64}$ (unique-involution cases, where the factor orbits have sizes $1$ and $64$);
+  \item $C_{32} \times C_2$, $Q_{32} \times C_2$, or the modular group $M_{64} = \langle a, h \mid a^{32} = h^2 = 1,\; hah = a^{17}\rangle$ (three-involution cases, where the factor orbits have sizes $1, 32, 32$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Let $s$ be the number of vertex orbits of $G$. By Lemma~\ref{lem:fixed-points}, every non-identity element of $G$ fixes at most $2$ vertices. By Burnside's orbit-counting lemma,
+\[
+  64s = 66 + \sum_{g \in G \setminus \{1\}} |\Fix(g)| \le 66 + 2 \cdot 63 = 192,
+\]
+so $s \le 3$. Since $G$ is a $2$-group, every orbit size is a power of $2$. The only partitions of $66$ into at most three powers of $2$ are $64 + 1 + 1$, $64 + 2$, and $32 + 32 + 2$. In every case, there is a unique $G$-invariant vertex orbit pair $\{A, B\}$ of total size $2$. Let $M \in \calF$ be the unique one-factor containing the edge $\{A, B\}$; then $M$ is $G$-invariant.
+
+Let $K \le G$ be the kernel of the action of $G$ on $\{A, B\}$, so $[G : K] \in \{1, 2\}$ and $|K| \in \{32, 64\}$. Every non-identity element of $K$ fixes both $A$ and $B$, hence fixes no other vertex by Lemma~\ref{lem:fixed-points}; thus $K$ acts freely on $V \setminus \{A, B\}$.
+
+\emph{Step 1: $K$ has a unique involution $z$, which is central in $G$.}
+Since $|K| \ge 32$ is even, $K$ contains at least one involution $z$. Any edge $\{x, zx\}$ ($x \notin \{A,B\}$) is preserved by $z$, so its colour is fixed by $z$. Because $z$ also fixes the colour $M$ (as it preserves $\{A,B\}$), Lemma~\ref{lem:fixed-points} would force $z = \mathrm{id}$ if $z$ fixed any second colour, since $z$ fixes $A$. Hence every edge $\{x, zx\}$ must belong to $M$. Thus $z$ coincides on all of $V$ with the mate involution of $M$, which uniquely determines $z$. Uniqueness implies $z \in Z(G)$. By Burnside's theorem on $2$-groups with a unique involution~\cite{Burnside1911}, $K$ is either cyclic or generalized quaternion.
+
+\emph{Step 2: $G$ acts regularly on $V \setminus \{A, B\}$.}
+Suppose for contradiction that the partition is $32 + 32 + 2$. Then some vertex $x \notin \{A,B\}$ has a nontrivial stabilizer $G_x$. Since $K$ acts freely on $V \setminus \{A,B\}$, we have $G_x \cap K = \{1\}$ and hence $|G_x| = 2$. Let $h$ be the unique non-identity element of $G_x$. Then $h$ swaps $A$ and $B$, and because $h$ is a permutation of even order fixing $x$ and acting on $64$ finite vertices, it fixes an even number of finite vertices; by Lemma~\ref{lem:fixed-points}, it fixes precisely $2$ finite vertices. Now consider $h \in G \setminus K$. Any edge $\{u,v\}$ swapped by $h$ outside $M$ has its colour $F = c(u,v) \ne M$ fixed by $h$; on the $66$-cycle $M \cup F$, the involution $h$ reverses both $\{A,B\} \in M$ and $\{u,v\} \in F$, so it acts as a reflection fixing no vertices, contradicting that $h$ fixes $x$. Thus $h$ has no swapped edges outside $M$; every $2$-cycle of $h$ on $V \setminus \{A,B\}$ must lie in $M$, meaning $h(u) = z(u)$ for all $u \in V \setminus \{A,B,x,y\}$, where $y$ is the second finite fixed point of $h$. Consequently $hz$ fixes all $62$ vertices in $V \setminus \{A,B,x,y\}$, contradicting Lemma~\ref{lem:fixed-points}.
+
+Hence the vertex orbit partition is either $64 + 1 + 1$ or $64 + 2$, and $G$ acts regularly on $V \setminus \{A, B\}$.
+
+\emph{Step 3: Factor orbits and extension classification.}
+If $G$ has a unique involution, then by Burnside's theorem~\cite{Burnside1911}, $G$ is isomorphic to $C_{64}$ or $Q_{64}$. Since every nontrivial subgroup of $G$ contains $z$, and $z$ fixes only $M$ (if $z$ fixed a second factor $F \ne M$, then $z$ would fix both $A$ and $f_F(A)$, contradicting that $z$ acts freely on $V \setminus \{A,B\}$), the stabilizer of every $F \ne M$ is trivial. Thus the factor orbits have sizes $1$ and $64$.
+
+Suppose now that $G$ contains an involution $h \ne z$. Since $K$ has a unique involution, $h \notin K$, so $|K| = 32$ and $G = K \rtimes \langle h \rangle$. Here $h$ swaps $A$ and $B$, and because $G$ acts regularly on $V \setminus \{A,B\}$, $h$ is fixed-point-free on $V$. Hence $h$ decomposes $V$ into $33$ disjoint swapped edges: $\{A, B\} \in M$, and $32$ finite swapped edges. None of the $32$ finite swapped edges can lie in $M$, for if $\{u, hu\} \in M$ then $hu = zu$ and $hz$ would fix $u$, contradicting regularity. Thus each of the $32$ finite swapped edges belongs to some factor $F \ne M$ fixed by $h$. No factor $F \ne M$ can contain two such edges: on the Hamilton cycle $M \cup F$, the involution $h$ reverses the edge $\{A,B\} \in M$, so it acts as a reflection reversing $\{A,B\}$ and its unique opposite edge (which belongs to $F$, since $66/2 = 33$ is odd). Hence the $32$ finite swapped edges belong to $32$ distinct $h$-invariant factors.
+
+The same argument applies to the involution $h' = zh \notin K$: it fixes $M$ and $32$ factors distinct from those fixed by $h$ (if $F \ne M$ were fixed by both $h$ and $zh$, it would be fixed by $z$, impossible). Since $1 + 32 + 32 = 65$, this accounts for all one-factors. Every factor $F \ne M$ has stabilizer intersecting $K$ trivially (as every nontrivial subgroup of $K$ contains $z$), so its stabilizer has order $2$ and is generated by either $h$ or $zh$. In particular, $G$ has no involutions other than $z, h, zh$, and the factor orbits have sizes $1, 32, 32$.
+
+Finally, since $G$ has only three involutions and $K$ is normal of index $2$, for each $k \in K$ the conjugate $k^{-1}hk$ is an involution outside $K$ and hence belongs to $\{h, zh\}$. Thus $hkh = kz^{\lambda(k)}$ for a unique map $\lambda : K \to \Z_2$. Because $z$ is central of order $2$, we have
+\[
+  k_1 k_2 z^{\lambda(k_1 k_2)} = h k_1 k_2 h = (h k_1 h)(h k_2 h) = k_1 z^{\lambda(k_1)} k_2 z^{\lambda(k_2)} = k_1 k_2 z^{\lambda(k_1)+\lambda(k_2)},
+\]
+so $\lambda : K \to \Z_2$ is a group homomorphism.
+\begin{itemize}
+  \item If $K \cong Q_{32} = \langle a, b \mid a^{16}=1,\, b^2=a^8,\, bab^{-1}=a^{-1}\rangle$, then every element $k \in Q_{32} \setminus \langle a \rangle$ satisfies $k^2 = z$. If $\lambda(k) = 1$, then $(kh)^2 = k(hkh) = k^2 z = z^2 = 1$, giving an involution outside $\{z, h, zh\}$, a contradiction. Since $Q_{32} \setminus \langle a \rangle$ generates $Q_{32}$, we must have $\lambda = 0$, so $G \cong Q_{32} \times C_2$.
+  \item If $K \cong C_{32} = \langle a \rangle$, the only homomorphisms $\lambda : C_{32} \to \Z_2$ are the trivial homomorphism (giving $G \cong C_{32} \times C_2$) and the parity homomorphism $\lambda(a) = 1$ (giving $hah = az = a^{17}$, i.e., $G \cong M_{64}$). \qedhere
+\end{itemize}
+\end{proof}
+
+\subsection{Double-quotient lifting for \texorpdfstring{$G = K \times C_2$}{G = K x C2}}
+
+We now focus on the direct-product cases $G = K \times \langle h \rangle$, where $K$ is either $C_{32}$ or $Q_{32}$, with unique central involution $z \in K$. Put $h' = zh$. Let $q = |K| = 32$.
+
+By Theorem~\ref{thm:class64}, the $65$ factors consist of $M$, one $K$-orbit of $32$ factors fixed pointwise by $h$, and one $K$-orbit of $32$ factors fixed pointwise by $h'$. Note that $h$ and $h'$ are central in $G$. Label the $66$ vertices as
+\[
+  V = \{X_i, Y_i : i \in K\} \cup \{A, B\}
+\]
+as follows: take the $32$ neighbours of $A$ in the $h$-invariant factors and label them $X_i$ ($i \in K$) so that $K$ acts regularly by left multiplication $L_g(X_i) = X_{gi}$; then set $Y_i = h(X_i)$, so $L_g(Y_i) = Y_{gi}$ (since $h$ commutes with $K$), $h$ swaps $X_i \leftrightarrow Y_i$ and $A \leftrightarrow B$, and $h'$ swaps $X_i \leftrightarrow Y_{zi}$ and $A \leftrightarrow B$. The fixed factor is
+\[
+  M = \{\{A, B\}\} \cup \{\{X_i, X_{zi}\},\; \{Y_i, Y_{zi}\} : i \in K\}.
+\]
+(Note that the $32$ neighbours of $A$ in the $h'$-invariant factors necessarily fill $\{Y_i : i \in K\}$, since the $h$-invariant factors already use all edges $\{A, X_i\}$.)
+
+\begin{definition}[Fixed-pole $K$-even-starter P1F of $K_{34}$]
+Let $K$ be $C_{32}$ or $Q_{32}$ with unique central involution $z$. Consider the complete graph $K_{34}$ on vertex set $K \cup \{P, \infty\}$, where $K$ acts by left multiplication on $K$ and fixes both poles $P$ and $\infty$. A \emph{fixed-pole $K$-even-starter P1F} of $K_{34}$ is a P1F of the form $\{L_g U_0 : g \in K\} \cup \{M_0\}$, where $M_0 = \{\{P, \infty\}\} \cup \{\{i, zi\} : i \in K\}$, and $U_0$ is a perfect matching containing $\{P, 1\}$, an edge $\{\infty, p\}$ for some $p \in K \setminus \{1\}$, and $15$ edges on $K \setminus \{1, p\}$ whose undirected left differences $\{i^{-1}j, j^{-1}i\}$ cover all $15$ non-identity, non-$z$ inverse-closed difference classes of $K$ exactly once.
+\end{definition}
+
+\begin{theorem}[Double-Quotient Lifting]\label{thm:lifting}
+Let $G = K \times \langle h \rangle$ with $K \in \{C_{32}, Q_{32}\}$ and unique central involution $z$.
+\begin{enumerate}
+  \item Every P1F $\calF$ of $K_{66}$ invariant under $G$ determines a pair of fixed-pole $K$-even-starter P1Fs of $K_{34}$ with base matchings $U_0, V_0$ containing $\{P, 1\}$, obtained by contracting the $2$-element orbits of $h$ and $h'$, respectively.
+  \item Conversely, given any two fixed-pole $K$-even-starter P1Fs of $K_{34}$ with base matchings $U_0, V_0$ containing $\{P,1\}$, $\{\infty, p\} \in U_0$, and $\{\infty, w\} \in V_0$, let $\mathcal{D}$ be the set of $15$ non-identity, non-$z$ inverse-closed difference classes $d = \{i^{-1}j, j^{-1}i\}$ in $K$, and assign crossing bits $x_d, y_d \in \{0,1\}$ to each $d \in \mathcal{D}$. Define two base matchings $F$ and $R$ on $V$ by:
+  \begin{itemize}
+    \item $F$ contains $\{A, X_1\}$, $\{B, Y_1\}$, $\{X_p, Y_p\}$, and for each finite edge $\{i,j\} \in U_0$, the two edges $\{X_i, X_j\}, \{Y_i, Y_j\}$ if $x_d = 0$, or $\{X_i, Y_j\}, \{Y_i, X_j\}$ if $x_d = 1$ (where $d = \{i^{-1}j, j^{-1}i\}$);
+    \item $R$ contains $\{A, Y_1\}$, $\{B, X_z\}$, $\{Y_w, X_{zw}\}$, and for each finite edge $\{i,j\} \in V_0$, the two edges $\{Y_i, Y_j\}, \{X_{zi}, X_{zj}\}$ if $y_d = 0$, or $\{Y_i, X_{zj}\}, \{X_{zi}, Y_j\}$ if $y_d = 1$ (where $d = \{i^{-1}j, j^{-1}i\}$).
+  \end{itemize}
+  Then $\calF = \{L_g F : g \in K\} \cup \{L_g R : g \in K\} \cup \{M\}$ is a one-factorization of $K_{66}$ if and only if
+  \begin{equation}\label{eq:lift-bits}
+    y_d = 1 - x_d \qquad \text{and} \qquad x_d = x_{zd} \qquad \text{for all } d \in \mathcal{D}.
+  \end{equation}
+  When~\eqref{eq:lift-bits} holds, all $2\binom{33}{2} = 1056$ factor pairs lying within $\{L_g F\} \cup \{M\}$ or within $\{L_g R\} \cup \{M\}$ automatically form Hamilton cycles of length $66$. The remaining $1024$ cross-orbit pairs $\{L_g F, L_{g'} R\}$ are all Hamiltonian if and only if $F \cup L_k R$ is a Hamilton cycle for all $16$ representatives $k$ of the cosets $K / \langle z \rangle$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Consider an $h$-invariant factor $F_0 \ne M$. It contains a unique $h$-swapped edge $\{X_p, Y_p\}$ (as shown in the proof of Theorem~\ref{thm:class64}) and pairs every other edge $\{u,v\}$ with $\{h(u), h(v)\}$. Contracting each $h$-orbit $\{X_i, Y_i\}$ to a single vertex $i \in K$, the pair $\{A,B\}$ to $P$, and replacing the swapped edge $\{X_p, Y_p\}$ by $\{p, \infty\}$ yields a perfect matching on $K \cup \{P, \infty\}$. The factor $M$ contracts to $M_0$. Since the union of any two factors in $\{L_g F_0 : g \in K\} \cup \{M\}$ is a $66$-cycle preserved by the fixed-point-free reflection $h$, deleting the two opposite $h$-swapped edges yields two complementary paths exchanged by $h$; contracting $h$-orbits turns these into a Hamilton path on $K \cup \{P\}$ between the endpoints of the two swapped edges, which closes via $\infty$ into a $34$-cycle. Thus the quotient is a fixed-pole $K$-even-starter P1F of $K_{34}$. Replacing $h$ by $h' = zh$ and contracting its orbits $\{Y_i, X_{zi}\}$ to $i \in K$ yields the second quotient.
+
+(2) First observe the lifting of intra-quotient cycles: for any two factors in $\{L_g F : g \in K\} \cup \{M\}$, their quotient in $K_{34}$ is a single $34$-cycle passing through $\infty$. Deleting $\infty$ yields a Hamilton path of length $32$ ($33$ vertices) whose two endpoints are the unique vertices joined to $\infty$ in the two quotient factors. Regardless of which edges cross between layers, lifting each edge of this path produces two vertex-disjoint complementary paths of length $32$ in $K_{66}$ whose four endpoints are precisely the two $h$-swapped edges of the two factors. Adding those two $h$-swapped edges connects the two paths into a single $66$-cycle. The exact same argument with $h'$ applies to $\{L_g R : g \in K\} \cup \{M\}$. This accounts for $2\binom{33}{2} = 1056$ pairs (since the two subsets share only the single factor $M$, their pair sets are disjoint).
+
+Next check the edge partition. Each of $F$ and $R$ is manifestly a perfect matching on $V$. Under left multiplication by $K$:
+\begin{itemize}
+  \item $M$ covers $\{A,B\}$ and all $z$-antipodal edges within $X$ and within $Y$.
+  \item The orbits of $\{A, X_1\}$ and $\{B, Y_1\}$ from $F$, together with $\{A, Y_1\}$ and $\{B, X_z\}$ from $R$, cover all $4 \cdot 32 = 128$ pole-incident finite edges exactly once.
+  \item The orbits of $\{X_p, Y_p\}$ from $F$ and $\{Y_w, X_{zw}\}$ from $R$ cover all inter-layer edges of directed ($X \to Y$) difference $1$ and $z$, respectively, exactly once.
+  \item For each $d \in \mathcal{D}$, note that $d$ gives a single $K$-orbit of $32$ intra-layer edges in $X$ and one in $Y$ (since no element of $d$ has order $2$, no left translation swaps the endpoints of an edge in $d$). In $F$, this pair of orbits is covered if and only if $x_d = 0$; in $R$, it is covered if and only if $y_d = 0$. Hence exact intra-layer coverage is equivalent to $x_d + y_d = 1$ (i.e., $y_d = 1 - x_d$) for all $d \in \mathcal{D}$.
+  \item Direct every inter-layer edge from $X$ to $Y$, labelled by its single group difference $i^{-1}j \in K$. Each element of $K \setminus \{1, z\}$ gives a $K$-orbit of $32$ inter-layer edges. For $d = \{t, t^{-1}\} \in \mathcal{D}$, if $x_d = 1$ then the two edges $\{X_i, Y_j\}$ and $\{X_j, Y_i\}$ of $F$ cover the orbits of $t$ and $t^{-1}$, i.e., $d$. For $R$, if $y_d = 1$ then the two edges $\{X_{zi}, Y_j\}$ and $\{X_{zj}, Y_i\}$ cover the orbits of $(zi)^{-1}j = zt$ and $(zj)^{-1}i = zt^{-1}$, i.e., $zd$ (using $z \in Z(K)$ and $z^2 = 1$). Since $x_d, y_d \in \{0,1\}$, exact coverage of the two difference classes $d$ and $zd$ holds if and only if $x_d + y_{zd} = 1$.
+\end{itemize}
+Combining $y_d = 1 - x_d$ with $x_d + y_{zd} = 1$ yields $x_d = x_{zd}$ for all $d \in \mathcal{D}$. (Note that when $d$ satisfies $zd = d$---which occurs precisely for elements $t \in K$ with $t^2 = z$, namely $a^4, a^{12}$ and all reflections $a^u b$ in $Q_{32}$---the condition $x_d = x_{zd}$ is vacuous, and the two equations reduce to $y_d = 1 - x_d$.)
+
+Thus there is exactly one free bit per non-identity undirected difference class of the quotient group $K/\langle z \rangle$:
+\begin{itemize}
+  \item for $K = C_{32}$ ($K/\langle z \rangle \cong C_{16}$), there are $8$ free bits ($2^8 = 256$ lifts);
+  \item for $K = Q_{32}$ ($K/\langle z \rangle \cong D_{16}$), the $15$ classes in $\mathcal{D}$ consist of $3$ pairs of non-self-inverse rotations $\{a^{\pm r}, a^{8 \pm r}\}$ ($r=1,2,3$), $1$ rotation class $\{a^{\pm 4}\}$ (with $z a^4 = a^{-4}$), and $8$ reflection classes $\{a^u b, a^{u+8} b\}$ ($0 \le u < 8$), giving $3 + 1 + 8 = 12$ free bits ($2^{12} = 4096$ lifts).
+\end{itemize}
+(Note that in the two self-$z$-inverse types above, $a^4$ and $a^u b$ satisfy $zd = d$, so the $15$ classes of $\mathcal{D}$ partition into $3$ pairs of size $2$ and $9$ singletons: $3 \cdot 2 + 9 = 15$ and $3 + 9 = 12$.)
+
+Finally, any cross-orbit pair $\{L_g F, L_{g'} R\}$ is carried by $L_{g^{-1}}$ to $\{F, L_k R\}$ where $k = g^{-1}g'$. Moreover, since $h$ preserves $F$ and sends $R$ to $L_z R$ (as $h' = zh$ preserves $R$), applying $h$ carries $F \cup L_k R$ isomorphically to $F \cup L_{zk} R$. Therefore it suffices to test one representative $k$ from each of the $16$ cosets of $\langle z \rangle$ in $K$.
+\end{proof}
+
+\section{Explicit Perfect One-Factorization of \texorpdfstring{$K_{66}$}{K66}}\label{sec:construction}
+
+We now instantiate Theorem~\ref{thm:lifting} with $K = Q_{32} = \langle a, b \mid a^{16} = 1,\; b^2 = a^8,\; bab^{-1} = a^{-1} \rangle$ and central involution $z = a^8$.
+
+\subsection{Encoding and group multiplication}
+Encode each element $a^{i+8s} b^j \in Q_{32}$ (with $0 \le i < 8$ and $j, s \in \{0,1\}$) by the integer
+\[
+  i + 8j + 16s \in \{0, 1, \dots, 31\}.
+\]
+Under this bijection, the identity is $0$, the central involution $z = a^8$ is $16$, and left (or right) multiplication by $z$ is simply bitwise XOR with $16$. Using $ba = a^{-1}b$ and $b^2 = a^8$, the multiplication law in normal form is
+\begin{equation}\label{eq:q32-mul}
+  (a^u b^v)(a^w b^t) = a^{u + (-1)^v w + 8vt} b^{v \oplus t},
+  \qquad u, w \in \Z_{16},\; v, t \in \{0,1\},
+\end{equation}
+where the exponent of $a$ is taken modulo $16$ and $\oplus$ denotes addition modulo $2$. In particular, $(a^u)^{-1} = a^{-u}$ and $(a^u b)^{-1} = a^{u+8} b$.
+
+Label the $66$ vertices of $K_{66}$ by $\{0, 1, \dots, 65\}$ via
+\[
+  X_i = i, \qquad Y_i = 32 + i \quad (i \in \{0,\dots,31\}), \qquad A = 64, \qquad B = 65.
+\]
+For $g \in Q_{32}$, let $L_g$ act on $\{0,\dots,31\}$ and $\{32,\dots,63\}$ by left multiplication in $Q_{32}$, and fix $64$ and $65$.
+
+\subsection{Compact double-quotient specification}
+In each $K_{34}$ quotient, label the elements of $Q_{32}$ by $0,\dots,31$ and the poles $P, \infty$ by $32, 33$. Both base matchings $U_0$ and $V_0$ contain the pole edges $\{0, 32\}$ and $\{18, 33\}$ (so $p = w = 18$, corresponding to $a^2 b$); their remaining $15$ finite edges are:
+\begin{align*}
+  U_0^{\mathrm{fin}} = \{
+    &(1,20),\; (2,28),\; (3,6),\; (4,24),\; (5,11),\\
+    &(7,12),\; (8,25),\; (9,31),\; (10,30),\; (13,22),\\
+    &(14,21),\; (15,29),\; (16,17),\; (19,27),\; (23,26)
+  \},\\
+  V_0^{\mathrm{fin}} = \{
+    &(1,23),\; (2,10),\; (3,6),\; (4,31),\; (5,17),\\
+    &(7,25),\; (8,9),\; (11,21),\; (12,30),\; (13,28),\\
+    &(14,27),\; (15,22),\; (16,29),\; (19,26),\; (20,24)
+  \}.
+\end{align*}
+For a finite edge $\{i, j\}$, let $t = i^{-1}j \in Q_{32}$ and assign its $Q_{32}/\langle z \rangle$ undirected difference label
+\[
+  \delta(i, j) = \min\bigl(t \bmod 16,\; t^{-1} \bmod 16\bigr) \in \{1, 2, 3, 4, 8, 9, 10, 11, 12, 13, 14, 15\}.
+\]
+(Note that $a^r, a^{8+r} \mapsto r$ for $r \in \{1,2,3,4\}$, and every reflection pair $\{a^u b, a^{u+8}b\}$ maps to $8 + (u \bmod 8)$ for $u \in \{0,\dots,7\}$; indeed, $t = a^u b$ has inverse $t^{-1} = a^{u+8}b$, so both $t \bmod 16$ and $t^{-1} \bmod 16$ equal $8 + (u \bmod 8)$. Thus $\delta$ maps the $15$ classes of $\mathcal{D}$ onto the $12$ labels $\{1,2,3,4,8,9,10,11,12,13,14,15\}$.)
+
+Set the crossing bits of $U_0$ by choosing
+\[
+  x_d = 1 \iff d \in \{1, 2, 3, 10, 15\},
+\]
+and $y_d = 1 - x_d$ for $V_0$. In the ordered list $(1,2,3,4,8,9,10,11,12,13,14,15)$ from least significant bit upward, this corresponds to the integer bitmask
+\[
+  2^0 + 2^1 + 2^2 + 2^6 + 2^{11} = 1 + 2 + 4 + 64 + 2048 = 2119.
+\]
+
+\subsection{Direct two-base development}
+Applying the lifting rule of Theorem~\ref{thm:lifting} to $(U_0, V_0)$ with crossing set $\{1, 2, 3, 10, 15\}$ produces the following two explicit base matchings $P$ and $R$ of $K_{66}$, each consisting of $33$ disjoint edges covering $\{0, \dots, 65\}$:
+
+\begin{table}[ht]
+\centering
+\caption{The two base matchings $P$ and $R$ on $\{0,\dots,65\}$.}\label{tab:bases}
+\small
+\begin{tabular}{@{}l@{}}
+\toprule
+Base matching $P$ (33 edges; $h$-invariant): \\
+\midrule
+$(0,64),\; (1,52),\; (2,60),\; (3,38),\; (4,24),\; (5,11),\; (6,35),\; (7,12),\; (8,57),$ \\
+$(9,63),\; (10,30),\; (13,54),\; (14,21),\; (15,61),\; (16,49),\; (17,48),\; (18,50),\; (19,27),$ \\
+$(20,33),\; (22,45),\; (23,26),\; (25,40),\; (28,34),\; (29,47),\; (31,41),\; (32,65),\; (36,56),$ \\
+$(37,43),\; (39,44),\; (42,62),\; (46,53),\; (51,59),\; (55,58)$ \\
+\midrule
+Base matching $R$ (33 edges; $h'$-invariant): \\
+\midrule
+$(0,61),\; (1,37),\; (2,50),\; (3,10),\; (4,56),\; (5,43),\; (6,47),\; (7,17),\; (8,52),$ \\
+$(9,23),\; (11,30),\; (12,29),\; (13,48),\; (14,28),\; (15,36),\; (16,65),\; (18,42),\; (19,22),$ \\
+$(20,63),\; (21,49),\; (24,25),\; (26,34),\; (27,53),\; (31,54),\; (32,64),\; (33,55),\; (35,38),$ \\
+$(39,57),\; (40,41),\; (44,62),\; (45,60),\; (46,59),\; (51,58)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Define the central matching
+\[
+  M = \{\{64, 65\}\} \cup \{\{x, x+16\} : 0 \le x < 16 \text{ or } 32 \le x < 48\},
+\]
+and set
+\begin{equation}\label{eq:family}
+  \calF = \{L_g P : g \in Q_{32}\} \cup \{L_g R : g \in Q_{32}\} \cup \{M\}.
+\end{equation}
+Indexing the factors $F_0, \dots, F_{31}$ as $L_g P$, $F_{32}, \dots, F_{63}$ as $L_g R$ (ordered by the integer codes $g = 0, \dots, 31$), and $F_{64} = M$ yields the explicit family $\calF$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+First, inspection of Table~\ref{tab:bases} shows that each of $P$, $R$, and $M$ contains every vertex in $\{0,\dots,65\}$ exactly once, hence so does every translate $L_g P$ and $L_g R$. The $65$ factors partition all $\binom{66}{2} = 2145$ edges of $K_{66}$ into $15$ intra-layer difference orbits in $X$, $15$ in $Y$, $32$ inter-layer orbits from $X$ to $Y$, and $4$ pole orbits (totaling $66$ orbits of size $32$), together with the $33$ edges of $M$, giving $66 \cdot 32 + 33 = 2145$ edges.
+
+Second, we verify that for every pair $0 \le i < j \le 64$, the union $F_i \cup F_j$ is a single $66$-cycle. This holds for all $528$ pairs in $\{F_0,\dots,F_{31},F_{64}\}$, all $528$ pairs in $\{F_{32},\dots,F_{63},F_{64}\}$, and all $1024$ cross-orbit pairs between $\{F_0,\dots,F_{31}\}$ and $\{F_{32},\dots,F_{63}\}$ (equivalently, all $16$ reduced cross-orbit shifts $P \cup L_k R$), giving $528 + 528 + 1024 = 2080$ Hamilton cycles of length $66$.
+
+The formal Lean~4.36.0 proof \texttt{Solution66Compact.fromBases} (Section~\ref{sec:verification}) verifies the full edge partition and all $2080$ Hamilton cycles directly inside the Lean kernel without relying on the double-quotient reduction. The determination of the full automorphism group $\Aut(\calF) \cong Q_{32} \times C_2$ is proved in Theorem~\ref{thm:aut} below.
+\end{proof}
+
+\section{Full Automorphism Group and Train Invariants}\label{sec:aut-train}
+
+\begin{theorem}\label{thm:aut}
+The full automorphism group of the P1F $\calF$ defined in~\eqref{eq:family} satisfies $\Aut(\calF) \cong Q_{32} \times C_2$ (of order $64$), with vertex orbits $\{0,\dots,63\}$ and $\{64,65\}$.
+\end{theorem}
+
+\begin{proof}
+Let $h$ be the involution on $\{0,\dots,65\}$ that swaps $i \leftrightarrow 32+i$ for $0 \le i < 32$ and swaps $64 \leftrightarrow 65$. Since $h$ commutes with every $L_g$ ($g \in Q_{32}$), the group $G = \langle L_g, h : g \in Q_{32} \rangle$ is isomorphic to $Q_{32} \times C_2$ of order $64$. Direct inspection of Table~\ref{tab:bases} verifies that $h(P) = P$, $h(R) = L_{16}(R)$, and $h(M) = M$. Since $h$ commutes with all $L_g$, it preserves every factor in $\calF$ (fixing each $L_g P$ and $M$, and sending $L_g R \mapsto L_{g\cdot z} R$). Therefore $G \le \Aut(\calF)$, so $|\Aut(\calF)| \ge 64$.
+
+For the reverse inequality, we use a finite edge-profile certificate. For each unordered edge $\{u,v\}$ of $K_{66}$, consider the multiset of $65$ edge colours
+\[
+  \bigl\{\!\!\bigl\{\, c\bigl(f_i(u), f_i(v)\bigr) : 0 \le i \le 64 \,\bigr\}\!\!\bigr\},
+\]
+and let $s_r(u,v)$ denote the number of colours appearing with multiplicity exactly $r$ in this multiset. No colour appears more than $5$ times for any edge of $\calF$, so we obtain an isomorphism-invariant profile vector
+\[
+  \pi(u,v) = \bigl(s_1(u,v),\, s_2(u,v),\, s_3(u,v),\, s_4(u,v),\, s_5(u,v)\bigr).
+\]
+Direct computation yields the following two facts:
+\begin{enumerate}
+  \item Every vertex $u \in \{0,\dots,63\}$ has exactly $31$ distinct profile vectors among its $65$ incident edges, whereas each pole $u \in \{64,65\}$ has only $3$ distinct profile vectors. Hence no automorphism can map vertex $0$ to a pole, so the orbit of $0$ under $\Aut(\calF)$ has size at most $64$.
+  \item Among the $65$ edges incident to vertex $0$, the following three profile vectors each occur with multiplicity exactly $1$:
+  \[
+    \pi(0, 32) = (34, 2, 9, 0, 0), \qquad
+    \pi(0, 48) = (33, 4, 8, 0, 0), \qquad
+    \pi(0, 64) = (35, 10, 2, 1, 0).
+  \]
+\end{enumerate}
+Now let $\sigma \in \Aut(\calF)$ satisfy $\sigma(0) = 0$. Since $\sigma$ preserves profile vectors, fact~(2) forces $\sigma(32) = 32$ and $\sigma(48) = 48$ (and $\sigma(64) = 64$). Consequently $\sigma$ fixes the two distinct edge colours $c(0,32)$ and $c(0,48)$ as well as vertex $0$. By Lemma~\ref{lem:fixed-points}, $\sigma = \mathrm{id}$.
+
+Thus the stabilizer of vertex $0$ in $\Aut(\calF)$ is trivial. By the orbit--stabilizer theorem and fact~(1), $|\Aut(\calF)| \le 64$. Combined with $|G| = 64$, this gives $\Aut(\calF) = G \cong Q_{32} \times C_2$.
+\end{proof}
+
+\begin{remark}[Dinitz--Wallis train invariants]
+To facilitate future isomorphism comparisons, we computed the Dinitz--Wallis train~\cite{DinitzWallis1991} of $\calF$, defined on the vertex set of all pairs $(\{u,v\}, i)$ (an edge $\{u,v\}$ and a colour $i \in \{0,\dots,64\}$) with directed transition
+\[
+  (\{u,v\}, i) \longmapsto \bigl(\{f_i(u), f_i(v)\},\, c(u,v)\bigr).
+\]
+The train has $2145 \cdot 65 = 139{,}425$ vertices. Its indegree sequence for indegrees $0, 1, 2, 3, 4, 5$ is
+\[
+  (50624,\; 54657,\; 21760,\; 9056,\; 2560,\; 768),
+\]
+and its directed cycle lengths (with multiplicities written as exponents) are
+\[
+  1^{2145},\; 4^{16},\; 5^{32},\; 16^{2},\; 32^{4},\; 36^{16},\; 48^{4},\; 64^{8},\; 80^{4},\; 92^{8},\; 144^{2},\; 160^{2}.
+\]
+The canonical SHA-256 fingerprint recorded by our verifier is
+\begin{center}
+\texttt{c3afb17a82767af28d0de6cfd7d04bb12943d42779077089ee3ec615dd8fba94}.
+\end{center}
+(These train invariants were computed independently in Python and are reported as reference invariants; they are not assumed in any Lean proof.)
+\end{remark}
+
+\section{Computational Discovery and Formal Verification}\label{sec:verification}
+
+\subsection{Discovery via the double-quotient search}
+The explicit P1F of Theorem~\ref{thm:main} was discovered by implementing the double-quotient reduction of Theorem~\ref{thm:lifting} for $K = Q_{32}$ in Rust (standard library only).
+
+\emph{Step 1: $K_{34}$ quotient catalogue.}
+Each fixed-pole $Q_{32}$-even-starter P1F of $K_{34}$ projects modulo $\langle z \rangle$ to a path on the $16$-element dihedral group $D_{16} = Q_{32}/\langle z \rangle$ starting at the identity, in which the $3$ non-self-inverse rotation difference classes appear twice, the half-turn class appears once, and each of the $8$ reflection classes appears once. Using the $128$ automorphisms of $Q_{32}$ (given by $a \mapsto a^u$, $b \mapsto a^v b$ with $u$ odd and $v \in \Z_{16}$) and pole swapping, the exhaustive quotient search traversed $386{,}118$ reduced paths ($772{,}236$ prior to path reversal) and tested $1024$ normalized lift masks per path ($2^{12}$ minus two central-homomorphism normalizations), totaling $395{,}384{,}832$ masks. This produced a catalogue of $88$ inequivalent quotient base rows.
+
+\emph{Step 2: Pair joining.}
+Allowing simultaneous automorphisms of both quotients and noting that exchanging $h$ and $h'$ swaps the two quotients (complementing the crossing bits), it suffices to inspect $\binom{88+1}{2} = 3916$ unordered pairs $(i, j)$ with $i \le j$. For each pair, the first quotient takes $2$ pole orientations, the second takes $2 \times 128 = 256$ orientation--automorphism combinations, and the lifting mask traverses all $2^{12} = 4096$ values in Gray-code order, stopping at the first failing shift among the $16$ cross-orbit checks.
+
+The upper bound on join records was $3916 \cdot 2 \cdot 256 \cdot 4096 = 8{,}212{,}447{,}232$. On December~21, 2026 (09:51:42 UTC+8, roughly $41$ minutes after launching the search phase), record number
+\[
+  661 \cdot 2^{21} + 128 \cdot 4096 + 3973 + 1 = 1{,}386{,}745{,}734
+\]
+---corresponding to catalogue pair $(7, 73)$, orientations $(0, 128)$ (i.e., swapping the poles of the second quotient with the identity group automorphism), and Gray-code index $3973 \mapsto 3973 \oplus 1986 = 2119$---passed all $16$ cross-orbit checks and yielded $\calF$. Because this was a positive witness, the search stopped at the first solution; the remaining join records and the other two non-unique-involution groups ($C_{32}\times C_2$ and $M_{64}$) were not exhaustively searched. Importantly, \emph{no correctness or completeness claim about the search program enters the proof of any theorem in this paper}.
+
+\subsection{Formal verification in Lean~4}
+All main results are formally proved in Lean~4.36.0 (importing only \texttt{Std}, with no Mathlib dependency). In \texttt{PerfectOneFactorizationK66.lean}, a graph on $n$ vertices is defined as a relation \texttt{Fin n -> Fin n -> Prop}:
+\begin{itemize}
+  \item \texttt{OneFactor G} asserts that $G$ is loopless, symmetric, and every vertex has a unique neighbour;
+  \item \texttt{OneFactorization F} asserts that $F$ consists of $n-1$ one-factors uniquely partitioning all pairs of distinct vertices;
+  \item \texttt{HamiltonCycle G} asserts that $n \ge 3$, $G$ is simple and connected (under reflexive-transitive closure \texttt{Reach}), and every vertex has exactly two distinct neighbours;
+  \item \texttt{P1F F} asserts that $n \ge 4$ is even, $F$ is a one-factorization, and every pair of distinct factors has a Hamiltonian union; \texttt{HasP1F n} asserts $\exists F, \texttt{P1F } F$.
+\end{itemize}
+To verify a $K_{66}$ witness efficiently inside the Lean kernel without using \texttt{native\_decide}:
+\begin{enumerate}
+  \item \emph{Partition check:} A byte-packed mate table and colour table are checked by \texttt{decide +kernel} to confirm range bounds, looplessness, involutivity, and bidirectional inverse consistency between mates and colours. By \texttt{OneFactorization.cycle\_of\_connected}, this implies that every bichromatic union $F_i \cup F_j$ is simple and $2$-regular.
+  \item \emph{Connectivity check:} For each of the $\binom{65}{2} = 2080$ pairs $(i,j)$ with $j < i$, the certificate supplies a byte-packed rank function on $\{0,\dots,65\}$ ($2080 \times 66 = 137{,}280$ entries). The checker verifies that every nonzero vertex has an adjacent vertex in $F_i \cup F_j$ of strictly smaller rank. Strong induction (\texttt{connected\_of\_descent}) proves that every vertex reaches vertex $0$, establishing connectivity and hence a Hamilton cycle.
+  \item \emph{Compact agreement:} \texttt{DirectDevelopment.lean} defines the $Q_{32}$ multiplication rule~\eqref{eq:q32-mul} and the left-multiplication development of $(P, R, M)$ from scratch (with group laws---closure, identity, two-sided inverses, and associativity---verified in \texttt{DirectLaws.lean}). \texttt{Solution66Compact.agreement} checks all $65 \times 66 = 4{,}290$ mate entries against the certified family, yielding the unconditional theorems \texttt{Solution66Compact.fromBases} and \texttt{Solution66Compact.existence : HasP1F 66}.
+\end{enumerate}
+
+Table~\ref{tab:lean} summarizes the formally verified theorems and their Lean source files. Every theorem listed was audited via \texttt{\#print axioms} in a fresh build directory and depends exclusively on the three standard Lean axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound} (with \texttt{inverse\_valid} requiring no axioms at all). A single standalone file \texttt{proof/K66.lean} bundles the definitions, certificate, compact development, and proof of \texttt{perfect\_one\_factorization\_K66 : HasP1F 66} for independent kernel checking.
+
+\begin{table}[ht]
+\centering
+\caption{Summary of formal theorems verified in Lean~4.36.0 (standard axioms only).}\label{tab:lean}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Theorem & Statement & Source file \\
+\midrule
+\texttt{Solution66.result} & $\mathrm{HasP1F}\; 66$ (explicit certificate) & \texttt{Solution66.lean} \\
+\texttt{Solution66Compact.fromBases} & $\mathrm{P1F}\;(\mathrm{develop}\; Q_{32}\; P\; R)$ & \texttt{Solution66Compact.lean} \\
+\texttt{Solution66Compact.existence} & $\mathrm{HasP1F}\; 66$ (from two bases) & \texttt{Solution66Compact.lean} \\
+\texttt{perfect\_one\_factorization\_K66} & $\mathrm{HasP1F}\; 66$ (standalone file) & \texttt{proof/K66.lean} \\
+\texttt{Kotzig.Direct.group\_laws} & Group axioms for $Q_{32}$ encoding & \texttt{DirectLaws.lean} \\
+\texttt{Kotzig.NoEleven.no\_multiple\_eleven} & No aut.\ of order divisible by $11$ & \texttt{NoEleven.lean} \\
+\texttt{Kotzig.Multiplier.starter\_multiplier} & Trivial unit stabilizer for cyclic P1F & \texttt{Multiplier.lean} \\
+\texttt{Candidate66.restricted\_optimum} & Exact $1950/2080$ bound under mult.\ $16$ & \texttt{Orbit16.lean} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Independent cross-checks}
+In addition to the Lean~4 proofs, four independent Python (standard-library) checks were performed:
+\begin{itemize}
+  \item \texttt{search/k34\_rebuild.py} reconstructs all $65$ factors solely from $(U_0, V_0)$ and crossing set $\{1,2,3,10,15\}$, verifies the exact edge partition of all $2145$ edges, and walks each of the $2080$ alternating $66$-cycles edge by edge.
+  \item \texttt{proof/check.py} reconstructs the same family directly from Table~\ref{tab:bases} and $M$ and performs the same exhaustive check.
+  \item \texttt{check\_solution.py} verifies the edge-profile automorphism certificate of Theorem~\ref{thm:aut}, all $2080$ saved Hamilton cycle sequences ($137{,}280$ coloured steps), and the Dinitz--Wallis train fingerprint.
+  \item \texttt{lean/audit\_solution.py} parses the Lean certificate sources directly and reconstructs $Q_{32}$ independently as a $32$-element subgroup of $\GL_2(\F_{17})$ generated by
+  \[
+    a = \begin{pmatrix} 3 & 0 \\ 0 & 6 \end{pmatrix}, \qquad
+    b = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}
+  \]
+  (noting $3^{16} \equiv 6^{16} \equiv 1$, $3^8 \equiv 6^8 \equiv -1$, $b^2 = -I = a^8$, and $bab^{-1} = \operatorname{diag}(6,3) = a^{-1}$ in $\F_{17}$), confirming exact agreement on all $65$ factors, $2145$ edges, $4290$ mate entries, $2080$ tours, and $137{,}280$ rank entries.
+\end{itemize}
+
+\begin{thebibliography}{99}
+
+\bibitem{Anderson1976}
+B.~A.~Anderson,
+\emph{Sequencings and starters},
+Pacific J.\ Math.\ \textbf{64} (1976), no.~1, 17--24.
+
+\bibitem{Burnside1911}
+W.~Burnside,
+\emph{Theory of Groups of Finite Order}, 2nd ed.,
+Cambridge University Press, 1911.
+
+\bibitem{ChengSgueglia2026}
+Y.~Cheng and A.~Sgueglia,
+\emph{The perfect $1$-factorisation conjecture holds asymptotically},
+preprint (2026), arXiv:2607.09459.
+
+\bibitem{DinitzWallis1991}
+J.~H.~Dinitz and W.~D.~Wallis,
+\emph{Trains: an invariant for one-factorizations},
+Ars Combin.\ \textbf{32} (1991), 161--180.
+
+\bibitem{Ihrig1986}
+E.~C.~Ihrig,
+\emph{Symmetry groups related to the construction of perfect one-factorizations},
+J.\ Combin.\ Theory Ser.\ B \textbf{40} (1986), no.~2, 121--151.
+
+\bibitem{Ihrig1989}
+E.~C.~Ihrig,
+\emph{The structure of the symmetry groups of perfect $1$-factorizations of $K_{2n}$},
+J.\ Combin.\ Theory Ser.\ B \textbf{47} (1989), no.~3, 307--329.
+
+\bibitem{IhrigSeahStinson1987}
+E.~C.~Ihrig, E.~Seah, and D.~R.~Stinson,
+\emph{A perfect one-factorization of $K_{50}$},
+J.\ Combin.\ Math.\ Combin.\ Comput.\ \textbf{1} (1987), 217--219.
+
+\bibitem{IvanovTertitski2026}
+A.~V.~Ivanov and L.~Tertitski,
+\emph{Perfect $1$-factorisations of $K_{18}$ with a non-trivial automorphism group},
+preprint (2026), arXiv:2611.01807.
+
+\bibitem{Kobayashi1989}
+M.~Kobayashi, H.~Awoki, Y.~Nakazaki, and G.~Nakamura,
+\emph{A perfect one-factorization of $K_{36}$},
+Graphs Combin.\ \textbf{5} (1989), 243--244.
+
+\bibitem{Kotzig1964}
+A.~Kotzig,
+\emph{Hamilton graphs and Hamilton-circuits},
+in \emph{Theory of Graphs and its Applications} (Proc.\ Sympos.\ Smolenice, 1963),
+Publ.\ House Czechoslovak Acad.\ Sci., Prague, 1964, pp.~63--82.
+
+\bibitem{Maciosowski2026}
+T.~Maciosowski,
+\emph{Two perfect one-factorizations of $K_{92}$},
+preprint (2026), arXiv:2610.20408.
+
+\bibitem{Pike2019}
+D.~A.~Pike,
+\emph{A perfect one-factorisation of $K_{56}$},
+J.\ Combin.\ Des.\ \textbf{27} (2019), no.~6, 386--390, arXiv:1810.08734.
+
+\bibitem{SeahStinson1988}
+E.~Seah and D.~R.~Stinson,
+\emph{A perfect one-factorization for $K_{36}$},
+Discrete Math.\ \textbf{70} (1988), no.~2, 199--202.
+
+\bibitem{SeahStinson1989}
+E.~Seah and D.~R.~Stinson,
+\emph{A perfect one-factorization for $K_{40}$},
+Congr.\ Numer.\ \textbf{68} (1989), 211--214.
+
+\bibitem{Uyar2026}
+A.~Uyar,
+\emph{Partial results on graph conjectures formalized in Lean},
+manuscript (2026), \url{https://aliuyar.dev/papers/math/graph-conjectures-lean-partial-results.pdf}.
+
+\bibitem{Wolfe2009}
+A.~J.~Wolfe,
+\emph{A perfect one-factorization of $K_{52}$},
+J.\ Combin.\ Des.\ \textbf{17} (2009), no.~2, 190--196, doi:10.1002/jcd.20194.
+
+\end{thebibliography}
+
+\end{document}
